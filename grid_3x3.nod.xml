@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <!-- 3x3 Signalized Urban Grid (300m spacing) -->
+    <node id="I11" x="300.0" y="600.0" type="traffic_light"/>
+    <node id="I12" x="600.0" y="600.0" type="traffic_light"/>
+    <node id="I13" x="900.0" y="600.0" type="traffic_light"/>
+
+    <node id="I21" x="300.0" y="300.0" type="traffic_light"/>
+    <node id="I22" x="600.0" y="300.0" type="traffic_light"/>
+    <node id="I23" x="900.0" y="300.0" type="traffic_light"/>
+
+    <node id="I31" x="300.0" y="0.0" type="traffic_light"/>
+    <node id="I32" x="600.0" y="0.0" type="traffic_light"/>
+    <node id="I33" x="900.0" y="0.0" type="traffic_light"/>
+
+    <!-- Boundary Entry/Exit Nodes -->
+    <node id="N1" x="300.0" y="900.0" type="priority"/>
+    <node id="N2" x="600.0" y="900.0" type="priority"/>
+    <node id="N3" x="900.0" y="900.0" type="priority"/>
+
+    <node id="S1" x="300.0" y="-300.0" type="priority"/>
+    <node id="S2" x="600.0" y="-300.0" type="priority"/>
+    <node id="S3" x="900.0" y="-300.0" type="priority"/>
+
+    <node id="W1" x="0.0" y="600.0" type="priority"/>
+    <node id="W2" x="0.0" y="300.0" type="priority"/>
+    <node id="W3" x="0.0" y="0.0" type="priority"/>
+
+    <node id="E1" x="1200.0" y="600.0" type="priority"/>
+    <node id="E2" x="1200.0" y="300.0" type="priority"/>
+    <node id="E3" x="1200.0" y="0.0" type="priority"/>
+</nodes>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <!-- Horizontal Corridors (Bidirectional, 2 lanes each) -->
+    <edge id="W1_I11" from="W1" to="I11" numLanes="2" speed="13.89"/>
+    <edge id="I11_W1" from="I11" to="W1" numLanes="2" speed="13.89"/>
+    <edge id="I11_I12" from="I11" to="I12" numLanes="2" speed="13.89"/>
+    <edge id="I12_I11" from="I12" to="I11" numLanes="2" speed="13.89"/>
+    <edge id="I12_I13" from="I12" to="I13" numLanes="2" speed="13.89"/>
+    <edge id="I13_I12" from="I13" to="I12" numLanes="2" speed="13.89"/>
+    <edge id="I13_E1" from="I13" to="E1" numLanes="2" speed="13.89"/>
+    <edge id="E1_I13" from="E1" to="I13" numLanes="2" speed="13.89"/>
+
+    <edge id="W2_I21" from="W2" to="I21" numLanes="2" speed="13.89"/>
+    <edge id="I21_W2" from="I21" to="W2" numLanes="2" speed="13.89"/>
+    <edge id="I21_I22" from="I21" to="I22" numLanes="2" speed="13.89"/>
+    <edge id="I22_I21" from="I22" to="I21" numLanes="2" speed="13.89"/>
+    <edge id="I22_I23" from="I22" to="I23" numLanes="2" speed="13.89"/>
+    <edge id="I23_I22" from="I23" to="I22" numLanes="2" speed="13.89"/>
+    <edge id="I23_E2" from="I23" to="E2" numLanes="2" speed="13.89"/>
+    <edge id="E2_I23" from="E2" to="I23" numLanes="2" speed="13.89"/>
+
+    <edge id="W3_I31" from="W3" to="I31" numLanes="2" speed="13.89"/>
+    <edge id="I31_W3" from="I31" to="W3" numLanes="2" speed="13.89"/>
+    <edge id="I31_I32" from="I31" to="I32" numLanes="2" speed="13.89"/>
+    <edge id="I32_I31" from="I32" to="I31" numLanes="2" speed="13.89"/>
+    <edge id="I32_I33" from="I32" to="I33" numLanes="2" speed="13.89"/>
+    <edge id="I33_I32" from="I33" to="I32" numLanes="2" speed="13.89"/>
+    <edge id="I33_E3" from="I33" to="E3" numLanes="2" speed="13.89"/>
+    <edge id="E3_I33" from="E3" to="I33" numLanes="2" speed="13.89"/>
+
+    <!-- Vertical Corridors (Bidirectional, 2 lanes each) -->
+    <edge id="N1_I11" from="N1" to="I11" numLanes="2" speed="13.89"/>
+    <edge id="I11_N1" from="I11" to="N1" numLanes="2" speed="13.89"/>
+    <edge id="I11_I21" from="I11" to="I21" numLanes="2" speed="13.89"/>
+    <edge id="I21_I11" from="I21" to="I11" numLanes="2" speed="13.89"/>
+    <edge id="I21_I31" from="I21" to="I31" numLanes="2" speed="13.89"/>
+    <edge id="I31_I21" from="I31" to="I21" numLanes="2" speed="13.89"/>
+    <edge id="I31_S1" from="I31" to="S1" numLanes="2" speed="13.89"/>
+    <edge id="S1_I31" from="S1" to="I31" numLanes="2" speed="13.89"/>
+
+    <edge id="N2_I12" from="N2" to="I12" numLanes="2" speed="13.89"/>
+    <edge id="I12_N2" from="I12" to="N2" numLanes="2" speed="13.89"/>
+    <edge id="I12_I22" from="I12" to="I22" numLanes="2" speed="13.89"/>
+    <edge id="I22_I12" from="I22" to="I12" numLanes="2" speed="13.89"/>
+    <edge id="I22_I32" from="I22" to="I32" numLanes="2" speed="13.89"/>
+    <edge id="I32_I22" from="I32" to="I22" numLanes="2" speed="13.89"/>
+    <edge id="I32_S2" from="I32" to="S2" numLanes="2" speed="13.89"/>
+    <edge id="S2_I32" from="S2" to="I32" numLanes="2" speed="13.89"/>
+
+    <edge id="N3_I13" from="N3" to="I13" numLanes="2" speed="13.89"/>
+    <edge id="I13_N3" from="I13" to="N3" numLanes="2" speed="13.89"/>
+    <edge id="I13_I23" from="I13" to="I23" numLanes="2" speed="13.89"/>
+    <edge id="I23_I13" from="I23" to="I13" numLanes="2" speed="13.89"/>
+    <edge id="I23_I33" from="I23" to="I33" numLanes="2" speed="13.89"/>
+    <edge id="I33_I23" from="I33" to="I23" numLanes="2" speed="13.89"/>
+    <edge id="I33_S3" from="I33" to="S3" numLanes="2" speed="13.89"/>
+    <edge id="S3_I33" from="S3" to="I33" numLanes="2" speed="13.89"/>
+</edges>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!-- Heterogeneous Indian Urban Vehicle Classes -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="4.5" maxSpeed="16.67" color="0.22,0.74,0.97"/>
+    <vType id="motorcycle" accel="3.2" decel="5.0" sigma="0.6" length="2.2" maxSpeed="18.0" vClass="motorcycle" color="0.64,0.90,0.21"/>
+    <vType id="autorickshaw" accel="2.0" decel="4.0" sigma="0.7" length="2.8" maxSpeed="12.5" color="0.98,0.80,0.08"/>
+    <vType id="bus" accel="1.4" decel="3.5" sigma="0.4" length="11.0" maxSpeed="11.11" vClass="bus" color="0.96,0.62,0.04"/>
+    <vType id="ambulance" accel="3.5" decel="5.5" sigma="0.2" length="5.5" maxSpeed="22.22" vClass="emergency" color="0.96,0.25,0.37"/>
+    <vType id="fire_engine" accel="2.8" decel="5.0" sigma="0.2" length="8.5" maxSpeed="19.44" vClass="emergency" color="0.98,0.45,0.09"/>
+
+    <!-- Sample Arterial Flows -->
+    <flow id="flow_WE_1" type="car" begin="0" end="3600" probability="0.22" from="W1_I11" to="I13_E1"/>
+    <flow id="flow_WE_1_moto" type="motorcycle" begin="0" end="3600" probability="0.18" from="W1_I11" to="I13_E1"/>
+    <flow id="flow_EW_2" type="car" begin="0" end="3600" probability="0.20" from="E2_I23" to="I21_W2"/>
+    <flow id="flow_EW_2_auto" type="autorickshaw" begin="0" end="3600" probability="0.14" from="E2_I23" to="I21_W2"/>
+    <flow id="flow_NS_2" type="car" begin="0" end="3600" probability="0.24" from="N2_I12" to="I32_S2"/>
+    <flow id="flow_NS_2_bus" type="bus" begin="0" end="3600" probability="0.06" from="N2_I12" to="I32_S2"/>
+    <flow id="flow_SN_1" type="car" begin="0" end="3600" probability="0.19" from="S1_I31" to="I11_N1"/>
+    <flow id="flow_WE_3" type="car" begin="0" end="3600" probability="0.16" from="W3_I31" to="I33_E3"/>
+</routes>

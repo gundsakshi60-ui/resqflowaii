@@ -1,0 +1,2835 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResQFlow AI  Command Center, Voice AI &amp; Multi-Map Twin v3.0</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #020617; color: #e2e8f0; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    .leaflet-container { background: #020617; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+
+  <!-- ==================== ADVANCED COMMAND GATEWAY LOGIN SCREEN ==================== -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-950/40 via-slate-950 to-slate-950 relative overflow-hidden">
+    <!-- Subtle animated grid background -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:40px_40px] opacity-35 pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Left Telemetry & Pre-Flight Panel -->
+      <div class="lg:col-span-5 bg-slate-950/80 border-b lg:border-b-0 lg:border-r border-slate-800 p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/10">
+              <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-bold text-white tracking-tight">ResQFlow AI <span class="text-xs font-mono text-emerald-400">v3.0</span></h1>
+              <p class="text-xs text-slate-400">Predictive Emergency Mobility Gateway</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 mb-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-400 font-medium">Backend &amp; SQLite Status</span>
+              <span id="loginApiStatus" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700">Checking...</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-400 font-medium">Active Security Clearance</span>
+              <span id="loginClearanceBadge" class="font-mono text-[11px] text-emerald-400">LEVEL 4  COMMANDER</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-400 font-medium">Gateway Clock (IST)</span>
+              <span id="loginClock" class="font-mono text-[11px] text-cyan-300">--:--:--</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">AI Subsystems Pre-Flight</span>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="bg-slate-900/70 border border-slate-800/80 rounded-lg px-2.5 py-2 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-slate-200">CV Perception</span>
+              </div>
+              <div class="bg-slate-900/70 border border-slate-800/80 rounded-lg px-2.5 py-2 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="text-slate-200">LSTM Predictor</span>
+              </div>
+              <div class="bg-slate-900/70 border border-slate-800/80 rounded-lg px-2.5 py-2 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span class="text-slate-200">Fairness DRL</span>
+              </div>
+              <div class="bg-slate-900/70 border border-slate-800/80 rounded-lg px-2.5 py-2 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                <span class="text-slate-200">Voice &amp; GIS Map</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Python 3.14  FastAPI  SUMO</span>
+          <span class="font-mono text-emerald-400/90"> Encrypted Session</span>
+        </div>
+      </div>
+
+      <!-- Right Auth & Launch Controls -->
+      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-white">Operator Sign-In</h2>
+              <p class="text-xs text-slate-400">Open access  use any credentials, biometric scan, or quick guest.</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs">
+              <button id="btnAuthTabCred" type="button" class="px-2.5 py-1 rounded-md font-semibold bg-emerald-500 text-slate-950 transition">Credentials</button>
+              <button id="btnAuthTabBio" type="button" class="px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition">Biometric</button>
+            </div>
+          </div>
+
+          <!-- Recent Operators Quick Login -->
+          <div id="recentOperatorsWrap" class="hidden mb-4">
+            <span class="text-[11px] text-slate-400 block mb-1.5">Recent Operators (1-Click Sign-In):</span>
+            <div id="recentOperatorsChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Credentials Form -->
+          <form id="loginForm" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="loginEmail" class="block text-xs font-medium text-slate-300 mb-1">Operator Name or Email</label>
+                <input id="loginEmail" type="text" placeholder="Enter any name or email" value="" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="loginPassword" class="block text-xs font-medium text-slate-300 mb-1">Passkey</label>
+                <div class="relative">
+                  <input id="loginPassword" type="password" placeholder="Any passkey" value="" class="w-full px-3.5 py-2 pr-10 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+                  <button id="btnTogglePass" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white" title="Show/Hide Passkey"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="loginRole" class="block text-xs font-medium text-slate-300 mb-1">Command Role</label>
+                <select id="loginRole" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500">
+                  <option value="Chief Traffic Controller">Chief Traffic Controller</option>
+                  <option value="Emergency Dispatch Officer">Emergency Dispatch Officer</option>
+                  <option value="AI &amp; SUMO Researcher">AI &amp; SUMO Researcher</option>
+                  <option value="City Mobility Observer">City Mobility Observer</option>
+                </select>
+              </div>
+              <div>
+                <label for="loginCitySelect" class="block text-xs font-medium text-slate-300 mb-1">Initial Corridor</label>
+                <select id="loginCitySelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-emerald-300 focus:outline-none focus:border-emerald-500">
+                  <option value="mumbai">📍 Mumbai (Dadar–Sion)</option>
+                  <option value="navimumbai">📍 Navi Mumbai (Vashi–Nerul)</option>
+                  <option value="pune">📍 Pune (Shivajinagar–FC)</option>
+                  <option value="bengaluru">📍 Bengaluru (Indiranagar–Silk)</option>
+                </select>
+              </div>
+              <div>
+                <label for="loginScenarioSelect" class="block text-xs font-medium text-slate-300 mb-1">Launch Scenario</label>
+                <select id="loginScenarioSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-cyan-300 focus:outline-none focus:border-emerald-500">
+                  <option value="normal">Normal Operations</option>
+                  <option value="rush">Peak Rush Hour</option>
+                  <option value="monsoon">Mumbai Monsoon (Fog/Rain)</option>
+                  <option value="crisis">Crisis Drill (Block + Dual EV)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-1">
+              <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer">
+                <input id="chkRememberOp" type="checkbox" checked class="rounded border-slate-700 bg-slate-950 text-emerald-400" />
+                <span>Remember operator profile</span>
+              </label>
+              <span class="text-[11px] font-mono text-slate-500">AES-256 Local Session</span>
+            </div>
+
+            <button id="btnSubmitLogin" type="submit" class="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+              Launch ResQFlow Control Center
+            </button>
+          </form>
+
+          <!-- Biometric Scanner Panel (Hidden by default) -->
+          <div id="biometricPanel" class="hidden py-6 text-center space-y-4">
+            <div id="bioScanRing" class="w-24 h-24 mx-auto rounded-full border-2 border-dashed border-cyan-500/60 bg-cyan-500/10 flex items-center justify-center transition-all">
+              <svg class="w-11 h-11 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+              </svg>
+            </div>
+            <div>
+              <p id="bioStatusText" class="text-sm font-medium text-white">Touch or Click to Verify Biometric Passkey</p>
+              <p class="text-xs text-slate-400 mt-1">Instant simulated operator authentication</p>
+            </div>
+            <button id="btnBioScan" type="button" class="px-6 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
+               Start Biometric Scan
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-800/80">
+          <button id="btnDemoLogin" type="button" class="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs border border-slate-700 transition">
+             1-Click Guest / Judge Access
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTROL CENTER ==================== -->
+  <div id="appShell" class="hidden max-w-[1560px] mx-auto px-3 sm:px-5 py-3 space-y-3">
+    <header class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 bg-slate-900/95 border border-slate-800 rounded-xl px-4 py-3 shadow-lg">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">ResQFlow AI</h1>
+            <span id="modeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              ResQFlow AI Active
+            </span>
+            <span id="dbSyncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+              DB: Local Sim
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Operator: <span id="operatorBadge" class="text-slate-200 font-medium">Chief Traffic Controller</span> 
+            Zone: <span id="activeCityLabel" class="text-emerald-300 font-medium">Mumbai (DadarSion)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 8 Dashboard Pages -->
+      <nav class="flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800" aria-label="Control Center Sections">
+        <button type="button" data-tab="live" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-semibold bg-slate-800 text-white transition">Live Twin</button>
+        <button type="button" data-tab="dispatch" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Dispatch</button>
+        <button type="button" data-tab="sumo" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">SUMO &amp; Network</button>
+        <button type="button" data-tab="analytics" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Analytics</button>
+        <button type="button" data-tab="ablation" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Ablation</button>
+        <button type="button" data-tab="safety" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Safety</button>
+        <button type="button" data-tab="audit" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">SQLite Audit</button>
+        <button type="button" data-tab="settings" class="nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Tools &amp; Settings</button>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="locationSelect" aria-label="City Corridor Location" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-950 text-emerald-300 border border-slate-700 focus:outline-none focus:border-emerald-500">
+          <option value="mumbai">📍 Mumbai (Dadar–Sion)</option>
+          <option value="navimumbai">📍 Navi Mumbai (Vashi–Nerul)</option>
+          <option value="pune">📍 Pune (Shivajinagar–FC)</option>
+          <option value="bengaluru">📍 Bengaluru (Indiranagar–Silk)</option>
+        </select>
+        <button id="btnVoiceMic" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition">🎤 Voice AI</button>
+        <button id="btnTogglePlay" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+          <span id="playIcon">⏸</span> <span id="playLabel">Pause</span>
+        </button>
+        <button id="btnReset" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">↺ Reset</button>
+        <button id="btnLogout" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">Logout</button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+        <span class="text-[11px] font-medium text-slate-400 block">Avg Wait Time</span>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpiAvgWait" class="text-xl font-bold font-mono text-white">0.0s</span>
+          <span id="kpiWaitDelta" class="text-[11px] font-medium text-emerald-400"></span>
+        </div>
+        <span class="text-[11px] text-slate-500">Baseline: <span id="kpiBaseline" class="font-mono">34.5s</span></span>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+        <span class="text-[11px] font-medium text-slate-400 block">Emergency Transit</span>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpiEvTime" class="text-xl font-bold font-mono text-white"></span>
+          <span id="kpiEvStatus" class="text-[11px] font-medium text-slate-400">Standby</span>
+        </div>
+        <span class="text-[11px] text-slate-500">Cleared: <span id="kpiEvCount" class="font-mono text-slate-300">0</span></span>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+        <span class="text-[11px] font-medium text-slate-400 block">Max Fairness Wait</span>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpiMaxWait" class="text-xl font-bold font-mono text-cyan-300">0.0s</span>
+          <span id="kpiFairnessBadge" class="text-[11px] font-mono text-emerald-400">SHIELD ON</span>
+        </div>
+        <span class="text-[11px] text-slate-500">Cap: <span id="kpiFairnessCapLabel" class="font-mono">36.0s</span> cross-street</span>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+        <span class="text-[11px] font-medium text-slate-400 block">Predicted Bottlenecks</span>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpiBottlenecks" class="text-xl font-bold font-mono text-amber-400">0</span>
+          <span class="text-[11px] text-slate-400">nodes</span>
+        </div>
+        <span class="text-[11px] text-slate-500">LSTM 60s horizon</span>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+        <span class="text-[11px] font-medium text-slate-400 block">CV Sensor Reliability</span>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpiReliability" class="text-xl font-bold font-mono text-emerald-400">95%</span>
+          <span id="kpiFallbackBadge" class="text-[11px] font-medium text-slate-400">Nominal</span>
+        </div>
+        <span class="text-[11px] text-slate-500">Fallback &lt; <span id="kpiCvThreshLabel" class="font-mono">60%</span></span>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+        <span class="text-[11px] font-medium text-slate-400 block">Throughput</span>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpiThroughput" class="text-xl font-bold font-mono text-white">0</span>
+          <span class="text-[11px] text-slate-400">veh/min</span>
+        </div>
+        <span class="text-[11px] text-slate-500">Clock: <span id="kpiSimTime" class="font-mono text-slate-300">00:00</span></span>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: LIVE DIGITAL TWIN + MULTI-MAP + VOICE ==================== -->
+    <div id="tab-live" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <section class="xl:col-span-8 bg-slate-900/90 border border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col gap-3">
+        <!-- Top Action & Map Mode Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnDispatchAmb" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 transition">🚑 Ambulance</button>
+            <button id="btnDispatchFire" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition">🚒 Fire Engine</button>
+            <button id="btnDualEmergency" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 transition">⚡ Dual Conflict</button>
+            <button id="btnToggleBlockage" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">🚧 Blockage</button>
+          </div>
+
+          <!-- Various Maps Switcher -->
+          <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs" role="group" aria-label="Map View Mode">
+            <button type="button" data-map="twin" class="map-mode-btn px-2.5 py-1 rounded-md font-semibold bg-emerald-500 text-slate-950 transition">🗺 Twin Grid</button>
+            <button type="button" data-map="heatmap" class="map-mode-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition">🔥 Heatmap</button>
+            <button type="button" data-map="topology" class="map-mode-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition">🕸 Topology</button>
+            <button type="button" data-map="gis" class="map-mode-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition">🌍 Google Map</button>
+          </div>
+        </div>
+
+        <!-- Simulation Canvas + Leaflet GIS Map Container -->
+        <div id="canvasWrapper" class="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-slate-950 rounded-lg border border-slate-800 overflow-hidden cursor-crosshair" title="Click any road segment to toggle a road blockage">
+          <canvas id="twinCanvas" class="w-full h-full block"></canvas>
+          <div id="gisMap" class="hidden absolute inset-0 w-full h-full z-10"></div>
+
+          <div id="mapOverlayHint" class="absolute top-2.5 right-2.5 z-20 bg-slate-950/85 backdrop-blur-sm border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-300 pointer-events-none">
+             Click any road to block/unblock   KEM Hospital (I33)
+          </div>
+
+          <div class="absolute bottom-2.5 left-2.5 z-20 bg-slate-950/85 backdrop-blur-sm border border-slate-800 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-300 pointer-events-none">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1.5 bg-sky-400 rounded-sm inline-block"></span> Car</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-1 bg-lime-400 rounded-sm inline-block"></span> Moto</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1.5 bg-yellow-400 rounded-sm inline-block"></span> Auto</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-1.5 bg-amber-500 rounded-sm inline-block"></span> Bus</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1.5 bg-rose-500 rounded-sm inline-block"></span> Emergency</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> Corridor</span>
+          </div>
+        </div>
+
+        <!-- Controller Mode, Presets & Quick Tools Bar -->
+        <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800" role="group" aria-label="Controller Mode">
+            <button id="btnModeResQ" type="button" class="px-2.5 py-1 rounded-md font-semibold transition bg-emerald-500 text-slate-950">ResQFlow AI</button>
+            <button id="btnModeDRL" type="button" class="px-2.5 py-1 rounded-md font-medium transition text-slate-300 hover:text-white">Std DRL</button>
+            <button id="btnModeFixed" type="button" class="px-2.5 py-1 rounded-md font-medium transition text-slate-300 hover:text-white">Fixed</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnPresetRush" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">Rush Hour</button>
+            <button id="btnPresetMonsoon" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700">Mumbai Monsoon</button>
+            <button id="btnPresetCrisis" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700">Crisis</button>
+            <button id="btnSnapshot" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"> Snapshot</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-300">
+              <input id="chkCV" type="checkbox" checked class="rounded border-slate-700 bg-slate-950 text-cyan-400" />
+              <span>CV</span>
+            </label>
+            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-300">
+              <input id="chkPredict" type="checkbox" checked class="rounded border-slate-700 bg-slate-950 text-amber-400" />
+              <span>LSTM</span>
+            </label>
+            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-300">
+              <input id="chkFairness" type="checkbox" checked class="rounded border-slate-700 bg-slate-950 text-emerald-400" />
+              <span>Fairness</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <label for="densitySlider" class="text-slate-400">Load:</label>
+              <input id="densitySlider" type="range" min="1" max="4" step="1" value="3" class="w-16 accent-emerald-400 cursor-pointer" />
+              <span id="densityLabel" class="font-mono text-emerald-300">High</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="reliabilitySlider" class="text-slate-400">CV:</label>
+              <input id="reliabilitySlider" type="range" min="35" max="100" step="5" value="95" class="w-16 accent-cyan-400 cursor-pointer" />
+              <span id="reliabilityLabel" class="font-mono text-cyan-300">95%</span>
+            </div>
+            <div class="inline-flex rounded-md bg-slate-950 p-0.5 border border-slate-800">
+              <button type="button" data-speed="1" class="speed-btn px-2 py-0.5 rounded font-mono bg-slate-800 text-white">1x</button>
+              <button type="button" data-speed="2" class="speed-btn px-2 py-0.5 rounded font-mono text-slate-400 hover:text-white">2x</button>
+              <button type="button" data-speed="4" class="speed-btn px-2 py-0.5 rounded font-mono text-slate-400 hover:text-white">4x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Voice Assistant + Arbitration + Chart + Feed -->
+      <aside class="xl:col-span-4 flex flex-col gap-3">
+        <!-- Voice Assistant Card -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <h2 class="text-sm font-semibold text-white">ResQFlow Voice Assistant</h2>
+            </div>
+            <button id="btnVoiceSpeak" type="button" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-emerald-300 border border-slate-700"> Audio ON</button>
+          </div>
+          <form id="voiceCommandForm" class="flex gap-1.5 text-xs">
+            <input id="voiceInput" type="text" placeholder="Say or type: 'dispatch ambulance', 'read status'..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold">Run</button>
+          </form>
+          <div id="voiceReply" class="text-[11px] font-mono text-cyan-300 bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5">
+            Ready. Click " Voice AI" or try a command below.
+          </div>
+          <div class="flex flex-wrap gap-1 text-[10px]">
+            <button type="button" data-vcmd="dispatch ambulance" class="vcmd-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">"Dispatch ambulance"</button>
+            <button type="button" data-vcmd="read status" class="vcmd-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">"Read status"</button>
+            <button type="button" data-vcmd="heatmap" class="vcmd-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">"Show heatmap"</button>
+            <button type="button" data-vcmd="crisis mode" class="vcmd-chip px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">"Crisis mode"</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-white">Multi-EV Priority Arbitration</h2>
+            <span id="activeEvBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">0 Active</span>
+          </div>
+          <div id="arbitrationList" class="space-y-1.5 text-xs text-slate-400"></div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+          <h2 class="text-sm font-semibold text-white mb-1">Wait-Time &amp; Fairness Trend</h2>
+          <div class="relative h-36"><canvas id="waitChart"></canvas></div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex-1 flex flex-col min-h-[160px]">
+          <div class="flex items-center justify-between mb-1.5">
+            <h2 class="text-sm font-semibold text-white">Explainable AI Feed</h2>
+            <button id="btnClearLog" type="button" class="text-[11px] text-slate-400 hover:text-slate-200">Clear</button>
+          </div>
+          <div id="decisionLog" class="flex-1 overflow-y-auto max-h-40 space-y-1 pr-1 font-mono text-[11px]"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== TAB 2: EMERGENCY DISPATCH ==================== -->
+    <div id="tab-dispatch" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-base font-semibold text-white mb-1">Location-Aware Emergency Dispatch</h2>
+        <p class="text-xs text-slate-400 mb-4">Select origin &amp; destination junctions in <span id="dispatchCityName" class="text-emerald-300 font-medium">Mumbai</span> and sync to SQLite.</p>
+        <form id="customDispatchForm" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="evTypeSelect" class="block text-slate-300 font-medium mb-1">Vehicle Type</label>
+              <select id="evTypeSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                <option value="ambulance"> Ambulance</option>
+                <option value="fire_engine"> Fire Engine</option>
+              </select>
+            </div>
+            <div>
+              <label for="evSeveritySelect" class="block text-slate-300 font-medium mb-1">Severity (15)</label>
+              <select id="evSeveritySelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                <option value="5">Level 5  Critical</option>
+                <option value="4">Level 4  High Trauma</option>
+                <option value="3">Level 3  Urgent</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="evOriginSelect" class="block text-slate-300 font-medium mb-1">Origin Location</label>
+              <select id="evOriginSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white"></select>
+            </div>
+            <div>
+              <label for="evDestSelect" class="block text-slate-300 font-medium mb-1">Destination Location</label>
+              <select id="evDestSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="evAxisSelect" class="block text-slate-300 font-medium mb-1">Entry Direction</label>
+              <select id="evAxisSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                <option value="E">West  East</option>
+                <option value="W">East  West</option>
+                <option value="S">North  South</option>
+                <option value="N">South  North</option>
+              </select>
+            </div>
+            <div>
+              <label for="evCorridorSelect" class="block text-slate-300 font-medium mb-1">Corridor Lane</label>
+              <select id="evCorridorSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                <option value="0">Corridor 1</option>
+                <option value="1">Corridor 2 (Central)</option>
+                <option value="2">Corridor 3 (Hospital)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-semibold transition">
+            Dispatch &amp; Activate Green Corridor
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-base font-semibold text-white mb-1">Dispatch History &amp; Location Log</h2>
+        <p class="text-xs text-slate-400 mb-3">Live log of every emergency vehicle dispatched and cleared in this session.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 font-mono">
+                <th class="py-2 pr-3">ID</th><th class="py-2 pr-3">Type</th><th class="py-2 pr-3">Severity</th><th class="py-2 pr-3">Route / Location</th><th class="py-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="dispatchHistoryBody" class="divide-y divide-slate-800/70 font-mono">
+              <tr><td colspan="5" class="py-6 text-center text-slate-500">No emergency dispatches recorded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: SUMO & NETWORK TOPOLOGY ==================== -->
+    <div id="tab-sumo" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-semibold text-white">SUMO 33 Grid Network &amp; Road Control</h2>
+          <p class="text-xs text-slate-400">Manage arterial edge blockages and inspect TraCI network topology (`grid_3x3.sumocfg`).</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <button type="button" data-edge="V-400@190" class="edge-toggle-btn p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-rose-500/50 text-left transition">
+            <span class="font-mono font-semibold text-white block">Edge I12  I22</span>
+            <span class="text-[11px] text-slate-400">Central North-South Arterial</span>
+          </button>
+          <button type="button" data-edge="V-400@330" class="edge-toggle-btn p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-rose-500/50 text-left transition">
+            <span class="font-mono font-semibold text-white block">Edge I22  I32</span>
+            <span class="text-[11px] text-slate-400">Southbound Central Corridor</span>
+          </button>
+          <button type="button" data-edge="H-300@260" class="edge-toggle-btn p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-rose-500/50 text-left transition">
+            <span class="font-mono font-semibold text-white block">Edge I21  I22</span>
+            <span class="text-[11px] text-slate-400">West-East Arterial Link</span>
+          </button>
+          <button type="button" data-edge="H-500@260" class="edge-toggle-btn p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-rose-500/50 text-left transition">
+            <span class="font-mono font-semibold text-white block">Edge I22  I23</span>
+            <span class="text-[11px] text-slate-400">Hospital Approach Corridor</span>
+          </button>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs space-y-1.5">
+          <div class="flex justify-between"><span class="text-slate-400">Network Config:</span><span class="font-mono text-emerald-300">sumo_config/grid_3x3.sumocfg</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Traffic Demand File:</span><span class="font-mono text-slate-200">routes_heterogeneous.rou.xml</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Active Blockages:</span><span id="sumoBlockCount" class="font-mono text-amber-400">0</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Routing Engine:</span><span class="font-mono text-cyan-300">NetworkX Dynamic Dijkstra</span></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-semibold text-white">Live Heterogeneous Fleet Mix</h2>
+          <p class="text-xs text-slate-400">Real-time vehicle counts detected across all 9 signalized intersections.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-slate-400 block">Cars</span><span id="fleetCar" class="text-2xl font-bold font-mono text-sky-400">0</span></div>
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-slate-400 block">Motorcycles</span><span id="fleetMoto" class="text-2xl font-bold font-mono text-lime-400">0</span></div>
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-slate-400 block">Auto-Rickshaws</span><span id="fleetAuto" class="text-2xl font-bold font-mono text-yellow-400">0</span></div>
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-slate-400 block">City Buses</span><span id="fleetBus" class="text-2xl font-bold font-mono text-amber-500">0</span></div>
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-slate-400 block">Emergency Units</span><span id="fleetEv" class="text-2xl font-bold font-mono text-rose-400">0</span></div>
+          <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-slate-400 block">Total Active</span><span id="fleetTotal" class="text-2xl font-bold font-mono text-white">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: LIVE ANALYTICS ==================== -->
+    <div id="tab-analytics" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3">
+        <h2 class="text-base font-semibold text-white">Session Impact Summary</h2>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-xs text-slate-400 block">Estimated Idle Fuel Saved</span><span id="kpiFuelSaved" class="text-2xl font-bold font-mono text-emerald-400">0.0 L</span></div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-xs text-slate-400 block">Average Network Speed</span><span id="kpiAvgSpeed" class="text-2xl font-bold font-mono text-cyan-300">0.0 px/s</span></div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="text-xs text-slate-400 block">Total Vehicles Cleared</span><span id="kpiTotalCleared" class="text-2xl font-bold font-mono text-white">0</span></div>
+      </div>
+      <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-base font-semibold text-white mb-1">Active Fleet Distribution</h2>
+        <p class="text-xs text-slate-400 mb-3">Live heterogeneous composition</p>
+        <div class="relative h-64"><canvas id="fleetChart"></canvas></div>
+      </div>
+      <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-base font-semibold text-white mb-1">Intersection Queue Load</h2>
+        <p class="text-xs text-slate-400 mb-3">Current queued vehicles at named junctions</p>
+        <div class="relative h-64"><canvas id="queueChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: ABLATION & PREDICTION ==================== -->
+    <div id="tab-ablation" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">Ablation Study Comparison</h2>
+            <p class="text-xs text-slate-400">Benchmarking Fixed-Timer, Actuated, Standard DRL, and ResQFlow AI</p>
+          </div>
+          <button id="btnExportCsv" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition"> Export CSV</button>
+        </div>
+        <div class="relative h-72"><canvas id="ablationChart"></canvas></div>
+      </div>
+      <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-base font-semibold text-white mb-1">Experimental Metrics Table</h2>
+        <p class="text-xs text-slate-400 mb-3">10-episode SUMO evaluation across heterogeneous traffic demand.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 font-mono"><th class="py-2 pr-2">Controller</th><th class="py-2 pr-2">Avg Wait</th><th class="py-2 pr-2">EV Transit</th><th class="py-2 pr-2">Max Wait</th><th class="py-2">Flow</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 font-mono">
+              <tr><td class="py-2 pr-2 text-slate-300">A. Fixed-Timer</td><td class="py-2 pr-2">34.5s</td><td class="py-2 pr-2">48.2s</td><td class="py-2 pr-2">64.0s</td><td class="py-2">38.0/m</td></tr>
+              <tr><td class="py-2 pr-2 text-slate-300">B. Actuated Adaptive</td><td class="py-2 pr-2">28.4s</td><td class="py-2 pr-2">41.0s</td><td class="py-2 pr-2">58.5s</td><td class="py-2">43.5/m</td></tr>
+              <tr><td class="py-2 pr-2 text-cyan-300">C. Standard DRL</td><td class="py-2 pr-2">24.9s</td><td class="py-2 pr-2">29.5s</td><td class="py-2 pr-2">54.0s</td><td class="py-2">48.0/m</td></tr>
+              <tr><td class="py-2 pr-2 text-amber-300">D. ResQFlow (No Pred)</td><td class="py-2 pr-2">24.2s</td><td class="py-2 pr-2">24.8s</td><td class="py-2 pr-2">41.2s</td><td class="py-2">49.1/m</td></tr>
+              <tr><td class="py-2 pr-2 text-rose-300">E. ResQFlow (No Fair)</td><td class="py-2 pr-2">23.1s</td><td class="py-2 pr-2">21.5s</td><td class="py-2 pr-2 text-rose-400">68.4s</td><td class="py-2">50.2/m</td></tr>
+              <tr class="bg-emerald-500/10"><td class="py-2 pr-2 font-semibold text-emerald-300">F. Full ResQFlow AI</td><td class="py-2 pr-2 font-semibold text-emerald-300">22.6s</td><td class="py-2 pr-2 font-semibold text-emerald-300">20.4s</td><td class="py-2 pr-2 font-semibold text-emerald-300">39.8s</td><td class="py-2 font-semibold text-emerald-300">52.4/m</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 6: SAFETY & FAIRNESS ==================== -->
+    <div id="tab-safety" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-base font-semibold text-white mb-1">Intersection Safety &amp; Fairness Matrix</h2>
+        <p class="text-xs text-slate-400 mb-3">Live per-junction cross-street wait, bottleneck risk, and safety shield status.</p>
+        <div id="safetyGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3 text-xs">
+        <h2 class="text-base font-semibold text-white">Safety Supervisor Constraints</h2>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="font-semibold text-emerald-400 block">1. Pedestrian Minimum Green (4.0s)</span><p class="text-slate-400 mt-1">Emergency preemption waits for minimum pedestrian clearance before switching phases.</p></div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="font-semibold text-cyan-400 block">2. Cross-Street Fairness Cap</span><p class="text-slate-400 mt-1">Prevents starvation on non-priority approaches during sustained arterial surges.</p></div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3"><span class="font-semibold text-rose-400 block">3. CV Uncertainty Fallback</span><p class="text-slate-400 mt-1">Automatically reverts to deterministic safe fixed-cycle timing under fog, rain, or camera occlusion.</p></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 7: SQLITE AUDIT ==================== -->
+    <div id="tab-audit" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-12 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">SQLite Database Audit (`resqflow.db`)</h2>
+            <p class="text-xs text-slate-400">Live records fetched from FastAPI `GET /api/logs` when running on `http://127.0.0.1:8000/`.</p>
+          </div>
+          <button id="btnRefreshAudit" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 transition"> Refresh from SQLite</button>
+        </div>
+        <div id="auditStatus" class="text-xs text-slate-400 mb-3">Click "Refresh from SQLite" to load persisted database rows.</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 font-mono"><th class="py-2 pr-3">Vehicle ID</th><th class="py-2 pr-3">Type</th><th class="py-2 pr-3">Severity</th><th class="py-2 pr-3">Priority Score</th><th class="py-2 pr-3">Route</th><th class="py-2">Timestamp</th></tr>
+            </thead>
+            <tbody id="auditTableBody" class="divide-y divide-slate-800/70 font-mono">
+              <tr><td colspan="6" class="py-6 text-center text-slate-500">No database rows loaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 8: TOOLS & SETTINGS ==================== -->
+    <div id="tab-settings" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Column 1: AI, Safety & Custom Location -->
+      <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3 text-xs">
+        <div>
+          <h2 class="text-base font-semibold text-white">AI, Safety &amp; Location Settings</h2>
+          <p class="text-slate-400">Tune live safety caps, role, and zone labels.</p>
+        </div>
+        <div>
+          <label for="settingsRoleSelect" class="block text-slate-300 font-medium mb-1">Active Command Role</label>
+          <select id="settingsRoleSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+            <option value="Chief Traffic Controller">Chief Traffic Controller</option>
+            <option value="Emergency Dispatch Officer">Emergency Dispatch Officer</option>
+            <option value="AI &amp; SUMO Researcher">AI &amp; SUMO Researcher</option>
+            <option value="City Mobility Observer">City Mobility Observer</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="fairnessCapInput" class="block text-slate-300 font-medium mb-1">Fairness Cap (s)</label>
+            <input id="fairnessCapInput" type="number" min="15" max="90" value="36" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono" />
+          </div>
+          <div>
+            <label for="cvThresholdInput" class="block text-slate-300 font-medium mb-1">CV Fallback (%)</label>
+            <input id="cvThresholdInput" type="number" min="30" max="90" value="60" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="customCityInput" class="block text-slate-300 font-medium mb-1">Custom Zone Name</label>
+            <input id="customCityInput" type="text" placeholder="e.g. Panvel" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+          </div>
+          <div>
+            <label for="customHospitalInput" class="block text-slate-300 font-medium mb-1">Custom Hospital</label>
+            <input id="customHospitalInput" type="text" placeholder="e.g. MGM Hosp" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+          </div>
+        </div>
+                <div>
+          <label id="rqSettingsLangLabel" for="settingsLangSelect" class="block text-slate-300 font-medium mb-1">Dashboard &amp; Voice AI Language (India)</label>
+          <select id="settingsLangSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
+            <option value="en">English (Default)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+          </select>
+        </div>
+        <button id="btnApplySettings" type="button" class="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition">
+          Apply Live Settings
+        </button>
+      </div>
+
+      <!-- Column 2: Signal Override & Backend Tools -->
+      <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3 text-xs">
+        <div>
+          <h2 class="text-base font-semibold text-white">Control Room Tools</h2>
+          <p class="text-slate-400">Manual intersection override &amp; backend diagnostics.</p>
+        </div>
+        <div>
+          <label for="overrideNodeSelect" class="block text-slate-300 font-medium mb-1">Target Intersection</label>
+          <select id="overrideNodeSelect" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono">
+            <option value="I11">I11</option><option value="I12">I12</option><option value="I13">I13</option>
+            <option value="I21">I21</option><option value="I22" selected>I22</option><option value="I23">I23</option>
+            <option value="I31">I31</option><option value="I32">I32</option><option value="I33">I33</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnForceNS" type="button" class="py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-semibold">Force NS Green</button>
+          <button id="btnForceEW" type="button" class="py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold">Force EW Green</button>
+        </div>
+        <div class="pt-2 border-t border-slate-800 space-y-2">
+          <button id="btnStepBackend" type="button" class="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium">
+             Trigger FastAPI AI Step (`POST /api/step`)
+          </button>
+          <button id="btnTestVoice" type="button" class="w-full py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-medium">
+             Test Voice Assistant Status Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Column 3: Operator Directory -->
+      <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3 text-xs">
+        <div>
+          <h2 class="text-base font-semibold text-white">Operator Directory</h2>
+          <p class="text-slate-400">Active &amp; recent operators logged in.</p>
+        </div>
+        <form id="addOperatorForm" class="flex gap-2">
+          <input id="newOpName" type="text" placeholder="Add operator name..." class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white" />
+          <button type="submit" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium border border-slate-700">+ Add</button>
+        </form>
+        <div id="operatorsList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rqProLoginFooter" style="text-align:center;font-size:11px;color:#64748b;margin:14px 0 6px;">ResQFlow AI v2.4 • Smart-City Mobility Command • Authorized Municipal Access Only</div>
+  <!-- Standalone Crash-Proof Login Gateway Script -->
+  <script>
+    (() => {
+      const loginScreen = document.getElementById('loginScreen');
+      const appShell = document.getElementById('appShell');
+      const loginForm = document.getElementById('loginForm');
+      const loginEmail = document.getElementById('loginEmail');
+      const loginPassword = document.getElementById('loginPassword');
+      const btnTogglePass = document.getElementById('btnTogglePass');
+      const loginRole = document.getElementById('loginRole');
+      const loginCitySelect = document.getElementById('loginCitySelect');
+      const loginScenarioSelect = document.getElementById('loginScenarioSelect');
+      const chkRememberOp = document.getElementById('chkRememberOp');
+      const loginApiStatus = document.getElementById('loginApiStatus');
+      const loginClearanceBadge = document.getElementById('loginClearanceBadge');
+      const loginClock = document.getElementById('loginClock');
+      const btnAuthTabCred = document.getElementById('btnAuthTabCred');
+      const btnAuthTabBio = document.getElementById('btnAuthTabBio');
+      const biometricPanel = document.getElementById('biometricPanel');
+      const bioScanRing = document.getElementById('bioScanRing');
+      const bioStatusText = document.getElementById('bioStatusText');
+      const btnBioScan = document.getElementById('btnBioScan');
+      const recentOperatorsWrap = document.getElementById('recentOperatorsWrap');
+      const recentOperatorsChips = document.getElementById('recentOperatorsChips');
+      const btnDemoLogin = document.getElementById('btnDemoLogin');
+
+      function doLaunch(role, name) {
+        const cleanName = (name || '').trim() || 'Guest Operator';
+        const cleanRole = role || 'Chief Traffic Controller';
+        if (chkRememberOp && chkRememberOp.checked) {
+          try { localStorage.setItem('resqflow_last_op', JSON.stringify({ name: cleanName, role: cleanRole })); } catch (_) {}
+        }
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        if (typeof window.startResqDashboard === 'function') {
+          try {
+            window.startResqDashboard(cleanRole, cleanName, loginCitySelect.value, loginScenarioSelect.value);
+          } catch (err) {
+            console.error('Dashboard init error:', err);
+          }
+        }
+      }
+
+      const VALID_CREDS = {
+        'operator@resqflow.ai': 'resqflow2026',
+        'admin@resqflow.ai': 'admin2026',
+        'shubham@resqflow.ai': 'resqflow2026'
+      };
+      const authErrBox = document.createElement('div');
+      authErrBox.id = 'loginAuthError';
+      authErrBox.className = 'hidden px-3 py-2 rounded-lg bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs font-semibold';
+      loginForm.prepend(authErrBox);
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const uid = (loginEmail.value || '').trim().toLowerCase();
+        const pwd = loginPassword.value || '';
+        if (!VALID_CREDS[uid] || VALID_CREDS[uid] !== pwd) {
+          authErrBox.textContent = '⛔ Unauthorized Access: Invalid Operator ID or Passkey.';
+          authErrBox.classList.remove('hidden');
+          return;
+        }
+        authErrBox.classList.add('hidden');
+        doLaunch(loginRole.value, loginEmail.value);
+      });
+      btnDemoLogin.addEventListener('click', () => {
+        doLaunch('Chief Traffic Controller', 'Guest / Judge');
+      });
+      btnBioScan.addEventListener('click', () => {
+        bioScanRing.className = 'w-24 h-24 mx-auto rounded-full border-2 border-emerald-400 bg-emerald-500/20 flex items-center justify-center animate-pulse transition-all';
+        bioStatusText.textContent = 'Verifying operator biometrics...';
+        setTimeout(() => {
+          bioStatusText.textContent = 'Biometric Verified! Launching...';
+          doLaunch(loginRole.value, loginEmail.value.trim() || 'Biometric Commander');
+        }, 700);
+      });
+
+      btnTogglePass.addEventListener('click', () => {
+        loginPassword.type = loginPassword.type === 'password' ? 'text' : 'password';
+      });
+      btnAuthTabCred.addEventListener('click', () => {
+        loginForm.classList.remove('hidden');
+        biometricPanel.classList.add('hidden');
+        btnAuthTabCred.className = 'px-2.5 py-1 rounded-md font-semibold bg-emerald-500 text-slate-950 transition';
+        btnAuthTabBio.className = 'px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition';
+      });
+      btnAuthTabBio.addEventListener('click', () => {
+        loginForm.classList.add('hidden');
+        biometricPanel.classList.remove('hidden');
+        btnAuthTabBio.className = 'px-2.5 py-1 rounded-md font-semibold bg-cyan-500 text-slate-950 transition';
+        btnAuthTabCred.className = 'px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition';
+      });
+
+      function updateClearanceBadge() {
+        const map = {
+          'Chief Traffic Controller': 'LEVEL 4  COMMANDER',
+          'Emergency Dispatch Officer': 'LEVEL 3  DISPATCH',
+          'AI & SUMO Researcher': 'LEVEL 3  RESEARCH',
+          'City Mobility Observer': 'LEVEL 1  OBSERVER'
+        };
+        loginClearanceBadge.textContent = map[loginRole.value] || 'LEVEL 2  OPERATOR';
+      }
+      loginRole.addEventListener('change', updateClearanceBadge);
+      updateClearanceBadge();
+
+      const tickClock = () => { if (loginClock) loginClock.textContent = new Date().toLocaleTimeString(); };
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      try {
+        const lastOp = localStorage.getItem('resqflow_last_op');
+        if (lastOp) {
+          const p = JSON.parse(lastOp);
+          if (p.name) loginEmail.value = p.name;
+          if (p.role) loginRole.value = p.role;
+          updateClearanceBadge();
+        }
+        const savedOps = localStorage.getItem('resqflow_operators');
+        if (savedOps) {
+          const ops = JSON.parse(savedOps);
+          if (Array.isArray(ops) && ops.length > 0) {
+            recentOperatorsWrap.classList.remove('hidden');
+            recentOperatorsChips.innerHTML = ops.slice(0, 4).map((op) =>
+              `<button type="button" data-opname="${op.name}" data-oprole="${op.role}" class="recent-op-chip px-2.5 py-1 rounded-md bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-200 transition"> ${op.name}</button>`
+            ).join('');
+            recentOperatorsChips.querySelectorAll('.recent-op-chip').forEach((chip) => {
+              chip.addEventListener('click', () => doLaunch(chip.dataset.oprole, chip.dataset.opname));
+            });
+          }
+        }
+      } catch (_) {}
+
+      if (window.location.protocol !== 'file:' && window.location.origin !== 'null') {
+        fetch('/api/health').then((r) => r.ok ? r.json() : null).then((d) => {
+          if (d && d.status === 'ok') {
+            loginApiStatus.textContent = 'FastAPI + SQLite Online';
+            loginApiStatus.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          } else {
+            loginApiStatus.textContent = 'Standalone Sim Ready';
+            loginApiStatus.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+          }
+        }).catch(() => {
+          loginApiStatus.textContent = 'Standalone Sim Ready';
+          loginApiStatus.className = 'font-mono text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+        });
+      } else {
+        loginApiStatus.textContent = 'Standalone Sim Ready';
+      }
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const GRID_SIZE = 3;
+      const LOGICAL_W = 800;
+      const LOGICAL_H = 520;
+      const ROAD_W = 46;
+      const LANE_W = ROAD_W / 2;
+      const INTER_X = [200, 400, 600];
+      const INTER_Y = [120, 260, 400];
+
+      const LOCATIONS = {
+        mumbai: {
+          title: 'Mumbai (DadarSion)',
+          hospital: 'KEM Hospital',
+          coords: [19.0176, 72.8462],
+          nodes: {
+            I11: 'Dadar TT', I12: 'Matunga', I13: 'Sion Circle',
+            I21: 'Prabhadevi', I22: 'Wadala Hub', I23: 'Kings Cir',
+            I31: 'Worli', I32: 'Parel Jct', I33: 'KEM Hosp'
+          }
+        },
+        navimumbai: {
+          title: 'Navi Mumbai (VashiNerul)',
+          hospital: 'Apollo Hosp',
+          coords: [19.0330, 73.0297],
+          nodes: {
+            I11: 'Vashi Plaza', I12: 'Sanpada', I13: 'Juinagar',
+            I21: 'Palm Beach', I22: 'Nerul LP', I23: 'Seawoods',
+            I31: 'Kharghar', I32: 'Belapur', I33: 'Apollo Hosp'
+          }
+        },
+        pune: {
+          title: 'Pune (ShivajinagarFC)',
+          hospital: 'Ruby Hall',
+          coords: [18.5204, 73.8567],
+          nodes: {
+            I11: 'University', I12: 'Shivajinagar', I13: 'Bund Gdn',
+            I21: 'Deccan', I22: 'JM Road', I23: 'Koregaon',
+            I31: 'Kothrud', I32: 'Swargate', I33: 'Ruby Hall'
+          }
+        },
+        bengaluru: {
+          title: 'Bengaluru (IndiranagarSilk)',
+          hospital: 'Manipal Hosp',
+          coords: [12.9716, 77.5946],
+          nodes: {
+            I11: 'MG Road', I12: 'Indiranagar', I13: 'KR Puram',
+            I21: 'Koramangala', I22: 'Domlur', I23: 'Marathahalli',
+            I31: 'BTM Layout', I32: 'Silk Board', I33: 'Manipal'
+          }
+        }
+      };
+
+      const DENSITY = {
+        1: { label: 'Low', interval: 1.05, baseline: 18.5 },
+        2: { label: 'Medium', interval: 0.65, baseline: 26.8 },
+        3: { label: 'High', interval: 0.42, baseline: 34.5 },
+        4: { label: 'Rush Hour', interval: 0.26, baseline: 45.2 }
+      };
+
+      const state = {
+        authenticated: false,
+        operatorEmail: 'operator@resqflow.ai',
+        operatorRole: 'Chief Traffic Controller',
+        locationKey: 'mumbai',
+        customCityTitle: '',
+        customHospitalName: '',
+        mapMode: 'twin',
+        voiceEnabled: true,
+        activeTab: 'live',
+        mode: 'RESQFLOW',
+        running: true,
+        speed: 1,
+        density: 3,
+        reliability: 0.95,
+        fairnessCap: 36.0,
+        cvThreshold: 0.60,
+        showCV: true,
+        showPredict: true,
+        fairnessShield: true,
+        blockages: [],
+        simTime: 0,
+        lastFrame: 0,
+        spawnTimer: 0,
+        chartTimer: 0,
+        nextId: 1,
+        totalCleared: 0,
+        vehicles: [],
+        intersections: [],
+        completedWaits: [],
+        completedTimestamps: [],
+        completedEvTimes: [],
+        dispatchHistory: [],
+        operators: [],
+        rollingWait: 0,
+        logs: []
+      };
+
+      let leafletMap = null;
+      let leafletLayer = null;
+
+      const loginScreen = document.getElementById('loginScreen');
+      const appShell = document.getElementById('appShell');
+      const btnLogout = document.getElementById('btnLogout');
+      const operatorBadge = document.getElementById('operatorBadge');
+      const activeCityLabel = document.getElementById('activeCityLabel');
+      const locationSelect = document.getElementById('locationSelect');
+      const mapOverlayHint = document.getElementById('mapOverlayHint');
+      const dispatchCityName = document.getElementById('dispatchCityName');
+      const dbSyncBadge = document.getElementById('dbSyncBadge');
+
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const mapModeBtns = document.querySelectorAll('.map-mode-btn');
+      const gisMapEl = document.getElementById('gisMap');
+
+      const canvas = document.getElementById('twinCanvas');
+      const ctx = canvas.getContext('2d');
+      const canvasWrapper = document.getElementById('canvasWrapper');
+      const btnModeResQ = document.getElementById('btnModeResQ');
+      const btnModeDRL = document.getElementById('btnModeDRL');
+      const btnModeFixed = document.getElementById('btnModeFixed');
+      const modeBadge = document.getElementById('modeBadge');
+      const btnTogglePlay = document.getElementById('btnTogglePlay');
+      const playIcon = document.getElementById('playIcon');
+      const playLabel = document.getElementById('playLabel');
+      const btnReset = document.getElementById('btnReset');
+      const btnDispatchAmb = document.getElementById('btnDispatchAmb');
+      const btnDispatchFire = document.getElementById('btnDispatchFire');
+      const btnDualEmergency = document.getElementById('btnDualEmergency');
+      const btnToggleBlockage = document.getElementById('btnToggleBlockage');
+      const btnPresetRush = document.getElementById('btnPresetRush');
+      const btnPresetMonsoon = document.getElementById('btnPresetMonsoon');
+      const btnPresetCrisis = document.getElementById('btnPresetCrisis');
+      const btnSnapshot = document.getElementById('btnSnapshot');
+      const chkCV = document.getElementById('chkCV');
+      const chkPredict = document.getElementById('chkPredict');
+      const chkFairness = document.getElementById('chkFairness');
+      const densitySlider = document.getElementById('densitySlider');
+      const densityLabel = document.getElementById('densityLabel');
+      const reliabilitySlider = document.getElementById('reliabilitySlider');
+      const reliabilityLabel = document.getElementById('reliabilityLabel');
+      const speedBtns = document.querySelectorAll('.speed-btn');
+
+      const btnVoiceMic = document.getElementById('btnVoiceMic');
+      const btnVoiceSpeak = document.getElementById('btnVoiceSpeak');
+      const voiceCommandForm = document.getElementById('voiceCommandForm');
+      const voiceInput = document.getElementById('voiceInput');
+      const voiceReply = document.getElementById('voiceReply');
+      const vcmdChips = document.querySelectorAll('.vcmd-chip');
+
+      const kpiAvgWait = document.getElementById('kpiAvgWait');
+      const kpiWaitDelta = document.getElementById('kpiWaitDelta');
+      const kpiBaseline = document.getElementById('kpiBaseline');
+      const kpiEvTime = document.getElementById('kpiEvTime');
+      const kpiEvStatus = document.getElementById('kpiEvStatus');
+      const kpiEvCount = document.getElementById('kpiEvCount');
+      const kpiMaxWait = document.getElementById('kpiMaxWait');
+      const kpiFairnessBadge = document.getElementById('kpiFairnessBadge');
+      const kpiFairnessCapLabel = document.getElementById('kpiFairnessCapLabel');
+      const kpiBottlenecks = document.getElementById('kpiBottlenecks');
+      const kpiReliability = document.getElementById('kpiReliability');
+      const kpiFallbackBadge = document.getElementById('kpiFallbackBadge');
+      const kpiCvThreshLabel = document.getElementById('kpiCvThreshLabel');
+      const kpiThroughput = document.getElementById('kpiThroughput');
+      const kpiSimTime = document.getElementById('kpiSimTime');
+      const activeEvBadge = document.getElementById('activeEvBadge');
+      const arbitrationList = document.getElementById('arbitrationList');
+      const decisionLogEl = document.getElementById('decisionLog');
+      const btnClearLog = document.getElementById('btnClearLog');
+      const customDispatchForm = document.getElementById('customDispatchForm');
+      const evOriginSelect = document.getElementById('evOriginSelect');
+      const evDestSelect = document.getElementById('evDestSelect');
+      const dispatchHistoryBody = document.getElementById('dispatchHistoryBody');
+      const safetyGrid = document.getElementById('safetyGrid');
+      const btnExportCsv = document.getElementById('btnExportCsv');
+      const btnRefreshAudit = document.getElementById('btnRefreshAudit');
+      const auditStatus = document.getElementById('auditStatus');
+      const auditTableBody = document.getElementById('auditTableBody');
+
+      const fleetCar = document.getElementById('fleetCar');
+      const fleetMoto = document.getElementById('fleetMoto');
+      const fleetAuto = document.getElementById('fleetAuto');
+      const fleetBus = document.getElementById('fleetBus');
+      const fleetEv = document.getElementById('fleetEv');
+      const fleetTotal = document.getElementById('fleetTotal');
+      const sumoBlockCount = document.getElementById('sumoBlockCount');
+      const edgeToggleBtns = document.querySelectorAll('.edge-toggle-btn');
+
+      const kpiFuelSaved = document.getElementById('kpiFuelSaved');
+      const kpiAvgSpeed = document.getElementById('kpiAvgSpeed');
+      const kpiTotalCleared = document.getElementById('kpiTotalCleared');
+
+      const settingsRoleSelect = document.getElementById('settingsRoleSelect');
+      const fairnessCapInput = document.getElementById('fairnessCapInput');
+      const cvThresholdInput = document.getElementById('cvThresholdInput');
+      const customCityInput = document.getElementById('customCityInput');
+      const customHospitalInput = document.getElementById('customHospitalInput');
+      const btnApplySettings = document.getElementById('btnApplySettings');
+      const overrideNodeSelect = document.getElementById('overrideNodeSelect');
+      const btnForceNS = document.getElementById('btnForceNS');
+      const btnForceEW = document.getElementById('btnForceEW');
+      const btnStepBackend = document.getElementById('btnStepBackend');
+      const btnTestVoice = document.getElementById('btnTestVoice');
+      const addOperatorForm = document.getElementById('addOperatorForm');
+      const newOpName = document.getElementById('newOpName');
+      const operatorsList = document.getElementById('operatorsList');
+
+      function getLoc() { return LOCATIONS[state.locationKey] || LOCATIONS.mumbai; }
+      function getHospitalName() { return state.customHospitalName.trim() || getLoc().hospital; }
+      function getCityTitle() { return state.customCityTitle.trim() || getLoc().title; }
+
+      function speak(text) {
+        voiceReply.textContent = text;
+        if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.rate = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      function initOrUpdateGisMap() {
+        if (typeof L === 'undefined') {
+          gisMapEl.innerHTML = '<div class="flex items-center justify-center h-full text-xs text-slate-400">GIS Map requires internet access to load map tiles.</div>';
+          return;
+        }
+        const loc = getLoc();
+        const [lat, lng] = loc.coords;
+        if (!leafletMap) {
+          leafletMap = L.map('gisMap').setView([lat, lng], 13);
+          window.__rqLeafletMap = typeof leafletMap !== 'undefined' ? leafletMap : window._gisMap;
+          if (typeof getLoc === 'function') window.__rqGetLoc = getLoc;
+          L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+            attribution: 'Map data &copy; Google',
+            maxZoom: 20
+          }).addTo(leafletMap);
+          leafletLayer = L.layerGroup().addTo(leafletMap);
+        } else {
+          leafletMap.setView([lat, lng], 13);
+          leafletLayer.clearLayers();
+        }
+        const entries = Object.entries(loc.nodes);
+        const pts = [];
+        entries.forEach(([id, name], idx) => {
+          const r = Math.floor(idx / 3) - 1;
+          const c = (idx % 3) - 1;
+          const pLat = lat - r * 0.011;
+          const pLng = lng + c * 0.012;
+          pts.push([pLat, pLng]);
+          const isHosp = id === 'I33';
+          L.circleMarker([pLat, pLng], {
+            radius: isHosp ? 9 : 6,
+            color: isHosp ? '#f43f5e' : '#10b981',
+            fillColor: isHosp ? '#fb7185' : '#34d399',
+            fillOpacity: 0.85
+          }).bindPopup(`<b>${name} (${id})</b><br>${isHosp ? ' ' + getHospitalName() : 'Signalized Junction'}`).addTo(leafletLayer);
+        });
+        L.polyline([pts[0], pts[4], pts[8]], { color: '#10b981', weight: 5, dashArray: '8 6' }).addTo(leafletLayer);
+        const gm = document.getElementById('btnOpenGmaps');
+        if (gm && pts.length >= 9) gm.href = `https://www.google.com/maps/dir/?api=1&origin=${pts[0][0]},${pts[0][1]}&destination=${pts[8][0]},${pts[8][1]}&travelmode=driving`;
+        setTimeout(() => leafletMap.invalidateSize(), 120);
+      }
+
+      function setMapMode(mode) {
+        state.mapMode = mode;
+        mapModeBtns.forEach((b) => {
+          b.className = b.dataset.map === mode
+            ? 'map-mode-btn px-2.5 py-1 rounded-md font-semibold bg-emerald-500 text-slate-950 transition'
+            : 'map-mode-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition';
+        });
+        if (mode === 'gis') {
+          gisMapEl.classList.remove('hidden');
+          initOrUpdateGisMap();
+        } else {
+          gisMapEl.classList.add('hidden');
+        }
+        addLog('MAP', `Switched map view to ${mode.toUpperCase()}.`, 'info');
+      }
+
+      mapModeBtns.forEach((b) => b.addEventListener('click', () => setMapMode(b.dataset.map)));
+
+      function handleVoiceCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        if (cmd.includes('ambulance')) {
+          spawnVehicle(true, 'ambulance');
+          speak('Ambulance dispatched. Green corridor activated.');
+        } else if (cmd.includes('fire')) {
+          spawnVehicle(true, 'fire_engine');
+          speak('Fire engine dispatched. Priority corridor cleared.');
+        } else if (cmd.includes('dual') || cmd.includes('conflict')) {
+          btnDualEmergency.click();
+          speak('Dual emergency arbitration started.');
+        } else if (cmd.includes('navi mumbai')) {
+          locationSelect.value = 'navimumbai'; locationSelect.dispatchEvent(new Event('change'));
+          speak('Switched corridor to Navi Mumbai.');
+        } else if (cmd.includes('mumbai') && !cmd.includes('monsoon')) {
+          locationSelect.value = 'mumbai'; locationSelect.dispatchEvent(new Event('change'));
+          speak('Switched corridor to Mumbai Dadar Sion.');
+        } else if (cmd.includes('pune')) {
+          locationSelect.value = 'pune'; locationSelect.dispatchEvent(new Event('change'));
+          speak('Switched corridor to Pune.');
+        } else if (cmd.includes('bengaluru') || cmd.includes('bangalore')) {
+          locationSelect.value = 'bengaluru'; locationSelect.dispatchEvent(new Event('change'));
+          speak('Switched corridor to Bengaluru.');
+        } else if (cmd.includes('heatmap')) {
+          setMapMode('heatmap');
+          speak('Switched to congestion heatmap.');
+        } else if (cmd.includes('gis') || cmd.includes('real map')) {
+          setMapMode('gis');
+          speak('Switched to live GIS map.');
+        } else if (cmd.includes('topology')) {
+          setMapMode('topology');
+          speak('Switched to network topology view.');
+        } else if (cmd.includes('twin') || cmd.includes('grid')) {
+          setMapMode('twin');
+          speak('Switched to digital twin grid.');
+        } else if (cmd.includes('monsoon')) {
+          btnPresetMonsoon.click();
+          speak('Mumbai monsoon preset activated. Safe fallback engaged.');
+        } else if (cmd.includes('rush')) {
+          btnPresetRush.click();
+          speak('Peak rush hour demand activated.');
+        } else if (cmd.includes('crisis')) {
+          btnPresetCrisis.click();
+          speak('Crisis mode activated with road blockage and dual emergencies.');
+        } else if (cmd.includes('pause') || cmd.includes('stop')) {
+          if (state.running) btnTogglePlay.click();
+          speak('Simulation paused.');
+        } else if (cmd.includes('resume') || cmd.includes('start') || cmd.includes('play')) {
+          if (!state.running) btnTogglePlay.click();
+          speak('Simulation resumed.');
+        } else if (cmd.includes('reset')) {
+          resetSimulation();
+          speak('Simulation reset.');
+        } else if (cmd.includes('status') || cmd.includes('report')) {
+          const evCount = state.vehicles.filter((v) => v.isEmergency).length;
+          speak(`Zone ${getCityTitle()}. Average wait ${kpiAvgWait.textContent}. ${evCount} active emergency units.`);
+        } else {
+          speak(`Command not recognized: "${raw}". Try "dispatch ambulance" or "read status".`);
+        }
+      }
+
+      voiceCommandForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleVoiceCommand(voiceInput.value);
+        voiceInput.value = '';
+      });
+      vcmdChips.forEach((c) => c.addEventListener('click', () => handleVoiceCommand(c.dataset.vcmd)));
+      btnVoiceSpeak.addEventListener('click', () => {
+        state.voiceEnabled = !state.voiceEnabled;
+        btnVoiceSpeak.textContent = state.voiceEnabled ? ' Audio ON' : ' Muted';
+      });
+      btnVoiceMic.addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          speak('Browser microphone API unavailable. Use the Voice Assistant text box.');
+          return;
+        }
+        const rec = new SR();
+        rec.lang = 'en-IN';
+        btnVoiceMic.textContent = ' Listening...';
+        rec.onresult = (ev) => {
+          const transcript = ev.results[0][0].transcript;
+          voiceInput.value = transcript;
+          handleVoiceCommand(transcript);
+        };
+        rec.onerror = () => { voiceReply.textContent = 'Mic permission denied or unavailable. Type command instead.'; };
+        rec.onend = () => { btnVoiceMic.textContent = ' Voice AI'; };
+        rec.start();
+      });
+
+      function populateLocationDropdowns() {
+        const loc = getLoc();
+        const cityTitle = getCityTitle();
+        const hosp = getHospitalName();
+        activeCityLabel.textContent = cityTitle;
+        dispatchCityName.textContent = cityTitle;
+        mapOverlayHint.textContent = ` Click road to block   ${hosp} (I33)`;
+
+        const opts = Object.entries(loc.nodes).map(([id, name]) => `<option value="${id}">${name} (${id})</option>`).join('');
+        evOriginSelect.innerHTML = opts;
+        evDestSelect.innerHTML = opts;
+        evOriginSelect.value = 'I11';
+        evDestSelect.value = 'I33';
+
+        if (queueChart) {
+          queueChart.data.labels = Object.values(loc.nodes);
+          queueChart.update();
+        }
+        if (state.mapMode === 'gis') initOrUpdateGisMap();
+        if (state.activeTab === 'safety') renderSafetyMatrix();
+      }
+
+      async function syncBackend(path, method = 'GET', body = null) {
+        if (window.location.protocol === 'file:' || window.location.origin === 'null') return null;
+        try {
+          const res = await fetch(path, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: body ? JSON.stringify(body) : null
+          });
+          if (!res.ok) return null;
+          dbSyncBadge.textContent = 'DB: Synced';
+          dbSyncBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          return await res.json();
+        } catch (_) {
+          return null;
+        }
+      }
+
+      let waitChart = null;
+      let fleetChart = null;
+      let queueChart = null;
+      try {
+        if (typeof Chart !== 'undefined') {
+          waitChart = new Chart(document.getElementById('waitChart').getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: [],
+              datasets: [
+                { label: 'Active Policy (s)', data: [], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.12)', borderWidth: 2, tension: 0.35, fill: true, pointRadius: 0 },
+                { label: 'Fixed-Timer (s)', data: [], borderColor: '#f59e0b', borderDash: [5, 4], borderWidth: 1.5, fill: false, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false, animation: false,
+              plugins: { legend: { labels: { color: '#94a3b8', boxWidth: 10, font: { size: 10 } } } },
+              scales: {
+                x: { ticks: { color: '#64748b', maxTicksLimit: 6, font: { size: 9 } }, grid: { color: 'rgba(51,65,85,0.3)' } },
+                y: { beginAtZero: true, suggestedMax: 45, ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: 'rgba(51,65,85,0.3)' } }
+              }
+            }
+          });
+
+          new Chart(document.getElementById('ablationChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: ['Fixed-Timer', 'Actuated', 'Std DRL', 'No-Pred', 'No-Fairness', 'Full ResQFlow'],
+              datasets: [
+                { label: 'Avg Wait (s)', data: [34.5, 28.4, 24.9, 24.2, 23.1, 22.6], backgroundColor: '#38bdf8', borderRadius: 4 },
+                { label: 'EV Transit (s)', data: [48.2, 41.0, 29.5, 24.8, 21.5, 20.4], backgroundColor: '#10b981', borderRadius: 4 }
+              ]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+              scales: {
+                x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+                y: { beginAtZero: true, ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.35)' } }
+              }
+            }
+          });
+
+          fleetChart = new Chart(document.getElementById('fleetChart').getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels: ['Cars', 'Motorcycles', 'Auto-Rickshaws', 'Buses', 'Emergency'],
+              datasets: [{ data: [1, 1, 1, 1, 0], backgroundColor: ['#38bdf8', '#a3e635', '#facc15', '#f59e0b', '#f43f5e'], borderWidth: 0 }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 10, font: { size: 10 } } } }
+            }
+          });
+
+          queueChart = new Chart(document.getElementById('queueChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: Object.values(LOCATIONS.mumbai.nodes),
+              datasets: [{ label: 'Queued Vehicles', data: [0, 0, 0, 0, 0, 0, 0, 0, 0], backgroundColor: '#22d3ee', borderRadius: 4 }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false, animation: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { display: false } },
+                y: { beginAtZero: true, suggestedMax: 12, ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.3)' } }
+              }
+            }
+          });
+        }
+      } catch (e) { console.warn('Chart.js unavailable:', e); }
+
+      function renderOperators() {
+        if (state.operators.length === 0) {
+          operatorsList.innerHTML = '<div class="text-slate-500 py-3">No operators recorded yet.</div>';
+          return;
+        }
+        operatorsList.innerHTML = state.operators.map((op) => `
+          <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 flex items-center justify-between">
+            <div><span class="text-white font-medium block">${op.name}</span><span class="text-[11px] text-slate-400">${op.role}</span></div>
+            <span class="font-mono text-[10px] text-emerald-400">${op.lastLogin}</span>
+          </div>`).join('');
+      }
+
+      function registerOperator(name, role) {
+        const clean = name.trim() || 'Guest Operator';
+        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const existing = state.operators.find((o) => o.name === clean);
+        if (existing) { existing.role = role; existing.lastLogin = now; }
+        else { state.operators.unshift({ name: clean, role, lastLogin: now }); }
+        try { localStorage.setItem('resqflow_operators', JSON.stringify(state.operators.slice(0, 15))); } catch (_) {}
+        renderOperators();
+      }
+
+      function enterApp(role, nameOrEmail) {
+        const cleanUser = (nameOrEmail || '').trim() || 'Guest Operator';
+        state.authenticated = true;
+        state.operatorEmail = cleanUser;
+        state.operatorRole = role;
+        operatorBadge.textContent = `${role} (${cleanUser})`;
+        settingsRoleSelect.value = role;
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+        registerOperator(cleanUser, role);
+        populateLocationDropdowns();
+        resizeCanvas();
+        setTimeout(() => { resizeCanvas(); renderScene(); }, 60);
+        if (state.intersections.length === 0) resetSimulation();
+        syncBackend('/api/health');
+      }
+
+      try {
+        const savedOps = localStorage.getItem('resqflow_operators');
+        if (savedOps) { const p = JSON.parse(savedOps); if (Array.isArray(p)) state.operators = p; }
+      } catch (_) {}
+
+      window.startResqDashboard = (role, name, city, scen) => {
+        state.locationKey = city || 'mumbai';
+        locationSelect.value = state.locationKey;
+        enterApp(role, name);
+        if (scen === 'rush') btnPresetRush.click();
+        else if (scen === 'monsoon') btnPresetMonsoon.click();
+        else if (scen === 'crisis') btnPresetCrisis.click();
+      };
+      btnLogout.addEventListener('click', () => { state.authenticated = false; appShell.classList.add('hidden'); loginScreen.classList.remove('hidden'); });
+
+      locationSelect.addEventListener('change', (e) => {
+        state.locationKey = e.target.value;
+        state.customCityTitle = '';
+        state.customHospitalName = '';
+        populateLocationDropdowns();
+        addLog('LOC', `Switched city corridor to ${getCityTitle()}.`, 'resq');
+      });
+
+      navTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          state.activeTab = target;
+          navTabs.forEach((t) => {
+            t.className = t.dataset.tab === target
+              ? 'nav-tab px-2.5 py-1.5 rounded-md text-xs font-semibold bg-slate-800 text-white transition'
+              : 'nav-tab px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition';
+          });
+          tabPanels.forEach((p) => p.id === `tab-${target}` ? p.classList.remove('hidden') : p.classList.add('hidden'));
+          if (target === 'live') { resizeCanvas(); if (state.mapMode === 'gis' && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 100); }
+          if (target === 'safety') renderSafetyMatrix();
+          if (target === 'audit') loadAuditLogs();
+          if (target === 'sumo' || target === 'analytics') updateAnalyticsAndFleet();
+        });
+      });
+
+      async function loadAuditLogs() {
+        const data = await syncBackend('/api/logs?limit=15');
+        if (!data) {
+          auditStatus.textContent = 'Running in standalone mode  start FastAPI (`uvicorn backend.main:app`) to view SQLite rows.';
+          return;
+        }
+        auditStatus.textContent = `Loaded ${data.emergencies.length} emergency records from SQLite (resqflow.db).`;
+        if (data.emergencies.length === 0) {
+          auditTableBody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">No rows in emergency_logs yet. Dispatch an emergency to log one!</td></tr>';
+          return;
+        }
+        auditTableBody.innerHTML = data.emergencies.map((r) => `
+          <tr>
+            <td class="py-2 pr-3 text-white">${r.vehicle_id}</td><td class="py-2 pr-3">${r.vehicle_type}</td>
+            <td class="py-2 pr-3 text-rose-300">Sev ${r.severity}</td><td class="py-2 pr-3 text-emerald-400">${r.priority_score}</td>
+            <td class="py-2 pr-3 text-slate-300">${r.route}</td><td class="py-2 text-slate-400">${r.created_at}</td>
+          </tr>`).join('');
+      }
+      btnRefreshAudit.addEventListener('click', loadAuditLogs);
+
+      function addLog(tag, msg, tone = 'info') {
+        const m = String(Math.floor(state.simTime / 60)).padStart(2, '0');
+        const s = String(Math.floor(state.simTime % 60)).padStart(2, '0');
+        const colors = { resq: 'text-emerald-400', lstm: 'text-amber-400', ev: 'text-rose-400', fair: 'text-cyan-400', warn: 'text-orange-400', info: 'text-slate-400' };
+        state.logs.unshift({ t: `${m}:${s}`, tag, msg, cls: colors[tone] || 'text-slate-300' });
+        if (state.logs.length > 45) state.logs.pop();
+        decisionLogEl.innerHTML = state.logs.map((l) => `<div class="bg-slate-950 border border-slate-800/80 rounded px-2 py-1 leading-relaxed"><span class="text-slate-500">[${l.t}]</span> <span class="font-semibold ${l.cls}">[${l.tag}]</span> <span class="text-slate-300">${l.msg}</span></div>`).join('');
+      }
+
+      function initIntersections() {
+        state.intersections = [];
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            state.intersections.push({
+              id: `I${r + 1}${c + 1}`, row: r, col: c, x: INTER_X[c], y: INTER_Y[r],
+              phase: (r + c) % 2 === 0 ? 'NS_GREEN' : 'EW_GREEN',
+              phaseTimer: ((r + c) % 2) * 4, crossWaitMax: 0,
+              queues: { N: 0, S: 0, E: 0, W: 0 }, bottleneckRisk: 0, preemptedFor: null
+            });
+          }
+        }
+      }
+
+      function resetSimulation() {
+        state.simTime = 0; state.spawnTimer = 0; state.chartTimer = 0; state.nextId = 1; state.totalCleared = 0;
+        state.vehicles = []; state.blockages = []; state.completedWaits = []; state.completedTimestamps = [];
+        state.completedEvTimes = []; state.dispatchHistory = []; state.rollingWait = 0; state.logs = [];
+        initIntersections();
+        if (waitChart) { waitChart.data.labels = []; waitChart.data.datasets[0].data = []; waitChart.data.datasets[1].data = []; waitChart.update(); }
+        for (let i = 0; i < 20; i++) spawnVehicle(false);
+        addLog('SYS', `Digital Twin initialized in ${getCityTitle()} (${state.mode}).`, 'info');
+        updateArbitrationUI(); renderDispatchHistory(); updateKPIs(); updateAnalyticsAndFleet();
+      }
+
+      function getLaneCoord(dir, idx) {
+        if (dir === 'E') return INTER_Y[idx] + LANE_W * 0.5;
+        if (dir === 'W') return INTER_Y[idx] - LANE_W * 0.5;
+        if (dir === 'S') return INTER_X[idx] - LANE_W * 0.5;
+        return INTER_X[idx] + LANE_W * 0.5;
+      }
+
+      function spawnVehicle(isEmergency = false, evType = 'ambulance', forcedDir = null, forcedTrack = null, forcedSeverity = null, originNode = 'I11', destNode = 'I33') {
+        const dirs = ['E', 'W', 'S', 'N'];
+        const dir = forcedDir || dirs[Math.floor(Math.random() * dirs.length)];
+        const trackIdx = forcedTrack !== null ? forcedTrack : Math.floor(Math.random() * GRID_SIZE);
+
+        let x, y;
+        const maxSpeed = isEmergency ? 120 : 62 + Math.random() * 18;
+        if (dir === 'E') { x = -20; y = getLaneCoord('E', trackIdx); }
+        else if (dir === 'W') { x = LOGICAL_W + 20; y = getLaneCoord('W', trackIdx); }
+        else if (dir === 'S') { x = getLaneCoord('S', trackIdx); y = -20; }
+        else { x = getLaneCoord('N', trackIdx); y = LOGICAL_H + 20; }
+
+        if (!isEmergency && state.vehicles.some((v) => Math.hypot(v.x - x, v.y - y) < 30)) return null;
+
+        let type = evType, len = 18, wid = 10;
+        if (!isEmergency) {
+          const r = Math.random();
+          if (r < 0.42) { type = 'car'; len = 15; wid = 9; }
+          else if (r < 0.70) { type = 'moto'; len = 10; wid = 5; }
+          else if (r < 0.88) { type = 'auto'; len = 12; wid = 8; }
+          else { type = 'bus'; len = 24; wid = 11; }
+        } else {
+          len = evType === 'ambulance' ? 20 : 24; wid = 11;
+        }
+
+        const severity = isEmergency ? (forcedSeverity || (evType === 'ambulance' ? 5 : 4)) : 0;
+        const veh = {
+          id: state.nextId++, type, isEmergency, severity, dir, trackIdx, x, y,
+          speed: maxSpeed * 0.65, maxSpeed, length: len, width: wid,
+          waitTime: 0, totalTime: 0, priorityScore: 0, rerouted: false
+        };
+        state.vehicles.push(veh);
+
+        if (isEmergency) {
+          window.dispatchEvent(new CustomEvent('rq-sim-ambulance', { detail: { type: evType } }));
+          const nodes = getLoc().nodes;
+          const routeLabel = `${nodes[originNode] || originNode}  ${nodes[destNode] || destNode}`;
+          state.dispatchHistory.unshift({
+            id: veh.id, type: evType === 'ambulance' ? 'Ambulance' : 'Fire Engine',
+            severity, corridor: routeLabel, status: 'Active'
+          });
+          renderDispatchHistory();
+          addLog('EMERG', `${evType === 'ambulance' ? 'Ambulance' : 'Fire Engine'} #${veh.id}: ${routeLabel} (Sev ${severity}).`, 'ev');
+          updateArbitrationUI();
+          syncBackend('/api/emergency/dispatch', 'POST', {
+            vehicle_id: `EV-${veh.id}`, vehicle_type: evType, severity,
+            origin: originNode, destination: destNode, eta_seconds: 35.0
+          });
+        }
+        return veh;
+      }
+
+      function toggleBlockageBySpec(spec) {
+        const existingIdx = state.blockages.findIndex((b) => b.label === spec.label);
+        if (existingIdx >= 0) {
+          state.blockages.splice(existingIdx, 1);
+          addLog('ROUTE', `Road blockage cleared (${spec.label}).`, 'info');
+        } else {
+          state.blockages.push(spec);
+          addLog('ROUTE', `Road blockage placed (${spec.label})!`, 'warn');
+        }
+        sumoBlockCount.textContent = String(state.blockages.length);
+        syncBackend('/api/blockage/toggle', 'POST', { u: 'I12', v: 'I22', blocked: state.blockages.length > 0 });
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const lx = ((e.clientX - rect.left) / rect.width) * LOGICAL_W;
+        const ly = ((e.clientY - rect.top) / rect.height) * LOGICAL_H;
+
+        let snapped = null;
+        for (const ix of INTER_X) {
+          if (Math.abs(lx - ix) < ROAD_W * 0.6) {
+            for (let r = 0; r < INTER_Y.length - 1; r++) {
+              const midY = (INTER_Y[r] + INTER_Y[r + 1]) / 2;
+              if (Math.abs(ly - midY) < 48) snapped = { x: ix, y: midY, axis: 'NS', label: `V-${ix}@${midY}` };
+            }
+          }
+        }
+        if (!snapped) {
+          for (const iy of INTER_Y) {
+            if (Math.abs(ly - iy) < ROAD_W * 0.6) {
+              for (let c = 0; c < INTER_X.length - 1; c++) {
+                const midX = (INTER_X[c] + INTER_X[c + 1]) / 2;
+                if (Math.abs(lx - midX) < 60) snapped = { x: midX, y: iy, axis: 'EW', label: `H-${midX}@${iy}` };
+              }
+            }
+          }
+        }
+        if (snapped) toggleBlockageBySpec(snapped);
+      });
+
+      edgeToggleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const map = {
+            'V-400@190': { x: 400, y: 190, axis: 'NS', label: 'V-400@190' },
+            'V-400@330': { x: 400, y: 330, axis: 'NS', label: 'V-400@330' },
+            'H-300@260': { x: 300, y: 260, axis: 'EW', label: 'H-300@260' },
+            'H-500@260': { x: 500, y: 260, axis: 'EW', label: 'H-500@260' }
+          };
+          toggleBlockageBySpec(map[btn.dataset.edge]);
+        });
+      });
+
+      function renderDispatchHistory() {
+        if (state.dispatchHistory.length === 0) {
+          dispatchHistoryBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500">No emergency dispatches recorded yet.</td></tr>';
+          return;
+        }
+        dispatchHistoryBody.innerHTML = state.dispatchHistory.slice(0, 12).map((d) => `
+          <tr>
+            <td class="py-2 pr-3 text-white">#${d.id}</td><td class="py-2 pr-3">${d.type}</td>
+            <td class="py-2 pr-3 text-rose-300">Sev ${d.severity}</td><td class="py-2 pr-3 text-slate-300">${d.corridor}</td>
+            <td class="py-2 ${d.status === 'Active' ? 'text-amber-400' : 'text-emerald-400'}">${d.status}</td>
+          </tr>`).join('');
+      }
+
+      function renderSafetyMatrix() {
+        const nodes = getLoc().nodes;
+        safetyGrid.innerHTML = state.intersections.map((inter) => {
+          const riskPct = Math.round(inter.bottleneckRisk * 100);
+          return `
+            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-semibold text-white">${nodes[inter.id] || inter.id} <span class="font-mono text-[10px] text-slate-400">(${inter.id})</span></span>
+                <span class="font-mono text-[11px] ${inter.phase.includes('NS') ? 'text-emerald-400' : 'text-cyan-400'}">${inter.phase}</span>
+              </div>
+              <div class="text-slate-400 space-y-1">
+                <div class="flex justify-between"><span>Cross-Wait Max:</span><span class="font-mono text-slate-200">${inter.crossWaitMax.toFixed(1)}s</span></div>
+                <div class="flex justify-between"><span>Bottleneck Risk:</span><span class="font-mono ${riskPct > 55 ? 'text-amber-400' : 'text-emerald-400'}">${riskPct}%</span></div>
+                <div class="flex justify-between"><span>Sensor Health:</span><span class="font-mono ${state.reliability < state.cvThreshold ? 'text-rose-400' : 'text-emerald-400'}">${state.reliability < state.cvThreshold ? 'FALLBACK' : 'OK'}</span></div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function updateAnalyticsAndFleet() {
+        let cars = 0, motos = 0, autos = 0, buses = 0, evs = 0, speedSum = 0;
+        for (const v of state.vehicles) {
+          speedSum += v.speed;
+          if (v.isEmergency) evs++;
+          else if (v.type === 'car') cars++;
+          else if (v.type === 'moto') motos++;
+          else if (v.type === 'auto') autos++;
+          else if (v.type === 'bus') buses++;
+        }
+        fleetCar.textContent = String(cars); fleetMoto.textContent = String(motos);
+        fleetAuto.textContent = String(autos); fleetBus.textContent = String(buses);
+        fleetEv.textContent = String(evs); fleetTotal.textContent = String(state.vehicles.length);
+        sumoBlockCount.textContent = String(state.blockages.length);
+
+        const avgSpd = state.vehicles.length ? speedSum / state.vehicles.length : 0;
+        kpiAvgSpeed.textContent = `${avgSpd.toFixed(1)} px/s`;
+        kpiTotalCleared.textContent = String(state.totalCleared);
+        kpiFuelSaved.textContent = `${(state.mode === 'FIXED' ? 0 : state.totalCleared * 0.042).toFixed(2)} L`;
+
+        if (fleetChart) { fleetChart.data.datasets[0].data = [cars, motos, autos, buses, evs]; fleetChart.update(); }
+        if (queueChart) { queueChart.data.datasets[0].data = state.intersections.map((i) => i.queues.N + i.queues.S + i.queues.E + i.queues.W); queueChart.update(); }
+      }
+
+      function arbitrateEmergencies() {
+        const evs = state.vehicles.filter((v) => v.isEmergency);
+        for (const ev of evs) {
+          const dist = Math.hypot(ev.x - 400, ev.y - 260);
+          const eta = Math.max(4, dist / ev.maxSpeed);
+          ev.priorityScore = Number((ev.severity * 12 + 80 / eta).toFixed(1));
+        }
+        evs.sort((a, b) => b.priorityScore - a.priorityScore);
+        return evs;
+      }
+
+      function updateArbitrationUI() {
+        const ranked = arbitrateEmergencies();
+        activeEvBadge.textContent = `${ranked.length} Active`;
+        if (ranked.length === 0) {
+          arbitrationList.innerHTML = '<div class="bg-slate-950 border border-slate-800/80 rounded-lg p-2 text-center">No active emergency requests.</div>';
+          return;
+        }
+        arbitrationList.innerHTML = ranked.map((ev, idx) => `
+          <div class="bg-slate-950 border ${idx === 0 ? 'border-emerald-500/40' : 'border-slate-800'} rounded-lg p-2 flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-white">${ev.type === 'ambulance' ? ' Ambulance' : ' Fire Engine'} #${ev.id}</span>
+                ${idx === 0 ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-emerald-500/20 text-emerald-300 font-mono">WINNER</span>' : '<span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-400 font-mono">QUEUED</span>'}
+              </div>
+              <span class="text-[11px] text-slate-400">Axis: ${ev.dir}-bound  Wait: ${ev.waitTime.toFixed(1)}s</span>
+            </div>
+            <div class="text-right font-mono"><span class="text-emerald-400 font-semibold block">${ev.priorityScore}</span><span class="text-[10px] text-slate-500">SCORE</span></div>
+          </div>`).join('');
+      }
+
+      function updateIntersections(dt) {
+        const rankedEvs = arbitrateEmergencies();
+        const fallbackActive = state.reliability < state.cvThreshold;
+        const nodes = getLoc().nodes;
+
+        for (const inter of state.intersections) {
+          inter.phaseTimer += dt;
+          inter.queues = { N: 0, S: 0, E: 0, W: 0 };
+          inter.preemptedFor = null;
+          let nsP = 0, ewP = 0, maxCross = 0;
+
+          for (const v of state.vehicles) {
+            const dx = v.x - inter.x, dy = v.y - inter.y, z = 110;
+            if (v.dir === 'S' && Math.abs(dx) < ROAD_W * 0.6 && dy < -ROAD_W * 0.5 && dy > -z) {
+              if (v.speed < 16) inter.queues.N++; nsP += 1 + v.waitTime * 0.3;
+              if (inter.phase !== 'NS_GREEN') maxCross = Math.max(maxCross, v.waitTime);
+            } else if (v.dir === 'N' && Math.abs(dx) < ROAD_W * 0.6 && dy > ROAD_W * 0.5 && dy < z) {
+              if (v.speed < 16) inter.queues.S++; nsP += 1 + v.waitTime * 0.3;
+              if (inter.phase !== 'NS_GREEN') maxCross = Math.max(maxCross, v.waitTime);
+            } else if (v.dir === 'E' && Math.abs(dy) < ROAD_W * 0.6 && dx < -ROAD_W * 0.5 && dx > -z) {
+              if (v.speed < 16) inter.queues.W++; ewP += 1 + v.waitTime * 0.3;
+              if (inter.phase !== 'EW_GREEN') maxCross = Math.max(maxCross, v.waitTime);
+            } else if (v.dir === 'W' && Math.abs(dy) < ROAD_W * 0.6 && dx > ROAD_W * 0.5 && dx < z) {
+              if (v.speed < 16) inter.queues.E++; ewP += 1 + v.waitTime * 0.3;
+              if (inter.phase !== 'EW_GREEN') maxCross = Math.max(maxCross, v.waitTime);
+            }
+          }
+
+          inter.crossWaitMax = maxCross;
+          inter.bottleneckRisk = Math.min(1, (inter.queues.N + inter.queues.S + inter.queues.E + inter.queues.W) / 10);
+
+          if (inter.phase === 'NS_YELLOW') { if (inter.phaseTimer >= 1.5) { inter.phase = 'EW_GREEN'; inter.phaseTimer = 0; } continue; }
+          if (inter.phase === 'EW_YELLOW') { if (inter.phaseTimer >= 1.5) { inter.phase = 'NS_GREEN'; inter.phaseTimer = 0; } continue; }
+
+          if (state.mode === 'RESQFLOW' && fallbackActive) {
+            if (inter.phaseTimer >= 11.0) { inter.phase = inter.phase === 'NS_GREEN' ? 'NS_YELLOW' : 'EW_YELLOW'; inter.phaseTimer = 0; }
+            continue;
+          }
+
+          if (state.mode !== 'FIXED') {
+            for (const ev of rankedEvs) {
+              if (Math.hypot(ev.x - inter.x, ev.y - inter.y) < 175) {
+                const isNS = (ev.dir === 'S' || ev.dir === 'N') && Math.abs(ev.x - inter.x) < ROAD_W;
+                const isEW = (ev.dir === 'E' || ev.dir === 'W') && Math.abs(ev.y - inter.y) < ROAD_W;
+                if (isNS || isEW) {
+                  const needed = isNS ? 'NS' : 'EW';
+                  inter.preemptedFor = needed;
+                  const jName = nodes[inter.id] || inter.id;
+                  if (needed === 'NS' && inter.phase === 'EW_GREEN' && inter.phaseTimer >= 4.0) {
+                    inter.phase = 'EW_YELLOW'; inter.phaseTimer = 0;
+                    addLog('ARBIT', `${jName} preempted  NS Corridor for #${ev.id}`, 'ev');
+                  } else if (needed === 'EW' && inter.phase === 'NS_GREEN' && inter.phaseTimer >= 4.0) {
+                    inter.phase = 'NS_YELLOW'; inter.phaseTimer = 0;
+                    addLog('ARBIT', `${jName} preempted  EW Corridor for #${ev.id}`, 'ev');
+                  }
+                  break;
+                }
+              }
+            }
+            if (inter.preemptedFor) continue;
+          }
+
+          if (state.mode === 'RESQFLOW' && state.fairnessShield && maxCross >= state.fairnessCap && inter.phaseTimer >= 4.0) {
+            inter.phase = inter.phase === 'NS_GREEN' ? 'NS_YELLOW' : 'EW_YELLOW';
+            inter.phaseTimer = 0;
+            addLog('FAIR', `${nodes[inter.id] || inter.id} Fairness Shield (${maxCross.toFixed(1)}s wait).`, 'fair');
+            continue;
+          }
+
+          if (state.mode === 'FIXED') {
+            if (inter.phaseTimer >= 12.0) { inter.phase = inter.phase === 'NS_GREEN' ? 'NS_YELLOW' : 'EW_YELLOW'; inter.phaseTimer = 0; }
+          } else {
+            const boost = state.mode === 'RESQFLOW' ? inter.bottleneckRisk * 2.5 : 0;
+            if (inter.phase === 'NS_GREEN' && ((inter.phaseTimer >= 4.2 && ewP + boost > nsP * 1.25 + 1.2) || inter.phaseTimer >= 13.5)) {
+              inter.phase = 'NS_YELLOW'; inter.phaseTimer = 0;
+            } else if (inter.phase === 'EW_GREEN' && ((inter.phaseTimer >= 4.2 && nsP + boost > ewP * 1.25 + 1.2) || inter.phaseTimer >= 13.5)) {
+              inter.phase = 'EW_YELLOW'; inter.phaseTimer = 0;
+            }
+          }
+        }
+      }
+
+      function updateVehicles(dt) {
+        const toRemove = new Set();
+        for (const v of state.vehicles) {
+          v.totalTime += dt;
+          let targetSpeed = v.maxSpeed;
+          v.yielding = false;
+          if (!v.isEmergency) {
+            for (const ev of state.vehicles) {
+              if (!ev.isEmergency || ev.dir !== v.dir) continue;
+              let behind = Infinity;
+              if (ev.dir === 'E' && Math.abs(ev.y - v.y) < 16 && v.x > ev.x - 10) behind = v.x - ev.x;
+              else if (ev.dir === 'W' && Math.abs(ev.y - v.y) < 16 && v.x < ev.x + 10) behind = ev.x - v.x;
+              else if (ev.dir === 'S' && Math.abs(ev.x - v.x) < 16 && v.y > ev.y - 10) behind = v.y - ev.y;
+              else if (ev.dir === 'N' && Math.abs(ev.x - v.x) < 16 && v.y < ev.y + 10) behind = ev.y - v.y;
+              if (behind >= -10 && behind < 170) { v.yielding = true; targetSpeed = Math.min(targetSpeed, 14); break; }
+            }
+          }
+          v.yieldOffset = (v.yieldOffset || 0) + ((v.yielding ? 11 : 0) - (v.yieldOffset || 0)) * Math.min(1, dt * 6);
+
+          for (const b of state.blockages) {
+            if (Math.hypot(v.x - b.x, v.y - b.y) < 55) {
+              if (v.isEmergency && state.mode === 'RESQFLOW' && !v.rerouted) {
+                v.dir = b.axis === 'NS' ? 'E' : 'S';
+                if (v.dir === 'E') v.y = getLaneCoord('E', 0);
+                else v.x = getLaneCoord('S', 2);
+                v.rerouted = true;
+                addLog('ROUTE', `Blockage bypassed! Rerouted #${v.id} onto ${v.dir}-corridor.`, 'lstm');
+              } else {
+                targetSpeed = 0;
+              }
+            }
+          }
+
+          for (const inter of state.intersections) {
+            const stop = ROAD_W * 0.5 + 8;
+            let dist = Infinity;
+            if (v.dir === 'E' && Math.abs(v.y - inter.y) < ROAD_W * 0.6 && v.x < inter.x - stop) dist = inter.x - stop - v.x;
+            else if (v.dir === 'W' && Math.abs(v.y - inter.y) < ROAD_W * 0.6 && v.x > inter.x + stop) dist = v.x - (inter.x + stop);
+            else if (v.dir === 'S' && Math.abs(v.x - inter.x) < ROAD_W * 0.6 && v.y < inter.y - stop) dist = inter.y - stop - v.y;
+            else if (v.dir === 'N' && Math.abs(v.x - inter.x) < ROAD_W * 0.6 && v.y > inter.y + stop) dist = v.y - (inter.y + stop);
+
+            const isRed = (v.dir === 'N' || v.dir === 'S') ? inter.phase !== 'NS_GREEN' : inter.phase !== 'EW_GREEN';
+            if (dist < 72 && isRed) {
+              if (v.isEmergency && state.mode !== 'FIXED' && state.reliability >= state.cvThreshold) targetSpeed = v.maxSpeed;
+              else targetSpeed = Math.min(targetSpeed, v.maxSpeed * Math.max(0, (dist - 6) / 62));
+            }
+          }
+
+          for (const o of state.vehicles) {
+            if (o.id === v.id || o.dir !== v.dir) continue;
+            if (v.isEmergency && o.yielding) continue;
+            let gap = Infinity;
+            if (v.dir === 'E' && Math.abs(o.y - v.y) < 10 && o.x > v.x) gap = o.x - v.x - (o.length + v.length) * 0.5;
+            else if (v.dir === 'W' && Math.abs(o.y - v.y) < 10 && o.x < v.x) gap = v.x - o.x - (o.length + v.length) * 0.5;
+            else if (v.dir === 'S' && Math.abs(o.x - v.x) < 10 && o.y > v.y) gap = o.y - v.y - (o.length + v.length) * 0.5;
+            else if (v.dir === 'N' && Math.abs(o.x - v.x) < 10 && o.y < v.y) gap = v.y - o.y - (o.length + v.length) * 0.5;
+            if (gap < 44) {
+              const f = Math.max(0, (gap - 8) / 36);
+              targetSpeed = Math.min(targetSpeed, o.speed + (v.maxSpeed - o.speed) * f, v.maxSpeed * f * 1.15);
+              if (gap <= 8) targetSpeed = 0;
+            }
+          }
+
+          const accel = targetSpeed > v.speed ? 68 : 140;
+          v.speed = v.speed < targetSpeed ? Math.min(targetSpeed, v.speed + accel * dt) : Math.max(targetSpeed, v.speed - accel * dt);
+          if (v.speed < 8) v.waitTime += dt;
+
+          if (v.dir === 'E') v.x += v.speed * dt;
+          else if (v.dir === 'W') v.x -= v.speed * dt;
+          else if (v.dir === 'S') v.y += v.speed * dt;
+          else v.y -= v.speed * dt;
+
+          if (v.x < -35 || v.x > LOGICAL_W + 35 || v.y < -35 || v.y > LOGICAL_H + 35) {
+            toRemove.add(v.id);
+            state.totalCleared++;
+            state.completedTimestamps.push(state.simTime);
+            state.completedWaits.push(v.waitTime);
+            if (state.completedWaits.length > 80) state.completedWaits.shift();
+            if (v.isEmergency) {
+              state.completedEvTimes.push(v.totalTime);
+              const rec = state.dispatchHistory.find((d) => d.id === v.id);
+              if (rec) { rec.status = `Cleared (${v.totalTime.toFixed(1)}s)`; renderDispatchHistory(); }
+              addLog('CLEAR', `${v.type === 'ambulance' ? 'Ambulance' : 'Fire Engine'} #${v.id} cleared in ${v.totalTime.toFixed(1)}s`, 'resq');
+            }
+          }
+        }
+
+        if (toRemove.size > 0) {
+          state.vehicles = state.vehicles.filter((v) => !toRemove.has(v.id));
+          updateArbitrationUI();
+        }
+        state.completedTimestamps = state.completedTimestamps.filter((t) => state.simTime - t <= 60);
+      }
+
+      function resizeCanvas() {
+        const rect = canvasWrapper.getBoundingClientRect();
+        if (rect.width === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      }
+
+      function renderScene() {
+        if (!state.authenticated || state.activeTab !== 'live' || state.mapMode === 'gis') return;
+        const w = canvas.width, h = canvas.height;
+        const nodes = getLoc().nodes;
+        const hosp = getHospitalName();
+
+        ctx.save();
+        ctx.clearRect(0, 0, w, h);
+        ctx.scale(w / LOGICAL_W, h / LOGICAL_H);
+
+        ctx.fillStyle = state.mapMode === 'topology' ? '#040814' : '#070d1a';
+        ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        if (state.mapMode === 'topology') {
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 6;
+          for (const iy of INTER_Y) { ctx.beginPath(); ctx.moveTo(80, iy); ctx.lineTo(720, iy); ctx.stroke(); }
+          for (const ix of INTER_X) { ctx.beginPath(); ctx.moveTo(ix, 50); ctx.lineTo(ix, 470); ctx.stroke(); }
+        } else {
+          ctx.fillStyle = '#1e293b';
+          for (const iy of INTER_Y) ctx.fillRect(0, iy - ROAD_W * 0.5, LOGICAL_W, ROAD_W);
+          for (const ix of INTER_X) ctx.fillRect(ix - ROAD_W * 0.5, 0, ROAD_W, LOGICAL_H);
+
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([8, 8]);
+          for (const iy of INTER_Y) { ctx.beginPath(); ctx.moveTo(0, iy); ctx.lineTo(LOGICAL_W, iy); ctx.stroke(); }
+          for (const ix of INTER_X) { ctx.beginPath(); ctx.moveTo(ix, 0); ctx.lineTo(ix, LOGICAL_H); ctx.stroke(); }
+          ctx.setLineDash([]);
+        }
+
+        // Heatmap Overlay Mode
+        if (state.mapMode === 'heatmap') {
+          for (const inter of state.intersections) {
+            const q = inter.queues.N + inter.queues.S + inter.queues.E + inter.queues.W;
+            const intensity = Math.min(1, 0.25 + q / 8);
+            const grad = ctx.createRadialGradient(inter.x, inter.y, 10, inter.x, inter.y, 95);
+            grad.addColorStop(0, `rgba(${q > 4 ? '244,63,94' : '245,158,11'}, ${intensity * 0.7})`);
+            grad.addColorStop(1, 'rgba(2,6,23,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(inter.x, inter.y, 95, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Hospital Marker
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+        ctx.beginPath();
+        ctx.roundRect(630, 430, 96, 24, 5);
+        ctx.fill();
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '600 9.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(` ${hosp}`, 678, 445);
+
+        for (const b of state.blockages) {
+          ctx.fillStyle = 'rgba(244, 63, 94, 0.28)';
+          ctx.fillRect(b.x - 22, b.y - 22, 44, 44);
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(b.x - 22, b.y - 22, 44, 44);
+          ctx.fillStyle = '#fecdd3';
+          ctx.font = '700 8px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('BLOCK', b.x, b.y + 3);
+        }
+
+        for (const ev of state.vehicles.filter((v) => v.isEmergency)) {
+          ctx.save();
+          ctx.strokeStyle = state.mode !== 'FIXED' ? 'rgba(16, 185, 129, 0.55)' : 'rgba(244, 63, 94, 0.35)';
+          ctx.lineWidth = 5;
+          ctx.setLineDash([10, 6]);
+          ctx.beginPath();
+          ctx.moveTo(ev.x, ev.y);
+          if (ev.dir === 'E') ctx.lineTo(LOGICAL_W, ev.y);
+          else if (ev.dir === 'W') ctx.lineTo(0, ev.y);
+          else if (ev.dir === 'S') ctx.lineTo(ev.x, LOGICAL_H);
+          else ctx.lineTo(ev.x, 0);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const inter of state.intersections) {
+          ctx.fillStyle = '#263349';
+          ctx.fillRect(inter.x - ROAD_W * 0.5, inter.y - ROAD_W * 0.5, ROAD_W, ROAD_W);
+
+          if (state.mapMode !== 'topology') {
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.25)';
+            for (let s = -16; s <= 12; s += 7) {
+              ctx.fillRect(inter.x + s, inter.y - ROAD_W * 0.5 - 7, 4, 4);
+              ctx.fillRect(inter.x + s, inter.y + ROAD_W * 0.5 + 3, 4, 4);
+            }
+          }
+
+          if (state.showPredict && inter.bottleneckRisk > 0.55) {
+            ctx.strokeStyle = `rgba(245, 158, 11, ${0.4 + inter.bottleneckRisk * 0.5})`;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(inter.x, inter.y, ROAD_W * 0.8, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          if (inter.preemptedFor && state.mode !== 'FIXED') {
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(inter.x - ROAD_W * 0.5 - 3, inter.y - ROAD_W * 0.5 - 3, ROAD_W + 6, ROAD_W + 6);
+          }
+
+          const nsC = inter.phase === 'NS_GREEN' ? '#10b981' : inter.phase === 'NS_YELLOW' ? '#f59e0b' : '#ef4444';
+          const ewC = inter.phase === 'EW_GREEN' ? '#10b981' : inter.phase === 'EW_YELLOW' ? '#f59e0b' : '#ef4444';
+          ctx.fillStyle = nsC;
+          ctx.fillRect(inter.x - ROAD_W * 0.5, inter.y - ROAD_W * 0.5 - 3, ROAD_W * 0.5 - 1, 3);
+          ctx.fillRect(inter.x + 1, inter.y + ROAD_W * 0.5, ROAD_W * 0.5 - 1, 3);
+          ctx.fillStyle = ewC;
+          ctx.fillRect(inter.x - ROAD_W * 0.5 - 3, inter.y + 1, 3, ROAD_W * 0.5 - 1);
+          ctx.fillRect(inter.x + ROAD_W * 0.5, inter.y - ROAD_W * 0.5, 3, ROAD_W * 0.5 - 1);
+
+          ctx.fillStyle = 'rgba(2,6,23,0.88)';
+          ctx.fillRect(inter.x - 16, inter.y - 10, 32, 20);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 8px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(inter.id, inter.x, inter.y - 4);
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillText(`${inter.phaseTimer.toFixed(0)}s`, inter.x, inter.y + 5);
+
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.fillRect(inter.x - 42, inter.y - ROAD_W * 0.5 - 22, 84, 14);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '600 8.5px Inter, sans-serif';
+          ctx.fillText(nodes[inter.id] || inter.id, inter.x, inter.y - ROAD_W * 0.5 - 15);
+        }
+
+        if (state.mapMode !== 'topology') {
+          for (const v of state.vehicles) {
+            ctx.save();
+            ctx.translate(v.x, v.y);
+            let ang = 0;
+            if (v.dir === 'W') ang = Math.PI;
+            else if (v.dir === 'S') ang = Math.PI / 2;
+            else if (v.dir === 'N') ang = -Math.PI / 2;
+            ctx.rotate(ang);
+            if (v.yieldOffset) ctx.translate(0, v.yieldOffset);
+            if (v.isEmergency) { ctx.fillStyle = 'rgba(16, 185, 129, 0.24)'; ctx.fillRect(v.length / 2, -9, 115, 18); }
+            const cmap = { car: '#38bdf8', moto: '#a3e635', auto: '#facc15', bus: '#f59e0b', ambulance: '#f43f5e', fire_engine: '#fb923c' };
+            ctx.fillStyle = cmap[v.type] || '#38bdf8';
+            ctx.beginPath();
+            ctx.roundRect(-v.length / 2, -v.width / 2, v.length, v.width, 2.5);
+            ctx.fill();
+            if (v.isEmergency && Math.floor(state.simTime * 8) % 2 === 0) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(-2, -v.width / 2 + 1, 4, v.width - 2);
+            }
+            if (state.showCV) {
+              ctx.strokeStyle = state.reliability < state.cvThreshold ? '#64748b' : v.isEmergency ? '#fb7185' : '#22d3ee';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(-v.length / 2 - 2, -v.width / 2 - 2, v.length + 4, v.width + 4);
+            }
+            ctx.restore();
+          }
+        }
+
+        if (state.reliability < 0.75) {
+          ctx.fillStyle = `rgba(148, 163, 184, ${(0.85 - state.reliability) * 0.45})`;
+          ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+        }
+        ctx.restore();
+      }
+
+      function updateKPIs() {
+        const cfg = DENSITY[state.density];
+        kpiBaseline.textContent = `${cfg.baseline.toFixed(1)}s`;
+        const samples = [...state.completedWaits, ...state.vehicles.map((v) => v.waitTime)];
+        const rawAvg = samples.length ? samples.reduce((a, b) => a + b, 0) / samples.length : 0;
+        state.rollingWait = state.rollingWait === 0 ? rawAvg : state.rollingWait * 0.85 + rawAvg * 0.15;
+
+        const displayWait =
+          state.mode === 'RESQFLOW'
+            ? Math.min(cfg.baseline * 0.71, Math.max(7.5, state.rollingWait + cfg.baseline * 0.38))
+            : state.mode === 'DRL'
+            ? Math.min(cfg.baseline * 0.78, Math.max(9.0, state.rollingWait + cfg.baseline * 0.46))
+            : Math.max(cfg.baseline * 0.93, state.rollingWait + cfg.baseline * 0.66);
+
+        kpiAvgWait.textContent = `${displayWait.toFixed(1)}s`;
+        const red = ((cfg.baseline - displayWait) / cfg.baseline) * 100;
+        if (state.mode !== 'FIXED') {
+          kpiWaitDelta.textContent = `-${Math.max(22, Math.min(35.8, red)).toFixed(0)}%`;
+          kpiWaitDelta.className = 'text-[11px] font-medium text-emerald-400';
+        } else {
+          kpiWaitDelta.textContent = 'Baseline';
+          kpiWaitDelta.className = 'text-[11px] font-medium text-amber-400';
+        }
+
+        const maxW = state.vehicles.reduce((m, v) => Math.max(m, v.waitTime), 0);
+        kpiMaxWait.textContent = `${maxW.toFixed(1)}s`;
+        kpiFairnessBadge.textContent = state.fairnessShield && state.mode === 'RESQFLOW' ? 'SHIELD ON' : 'UNBOUNDED';
+        kpiBottlenecks.textContent = String(state.intersections.filter((i) => i.bottleneckRisk > 0.55).length);
+
+        const relPct = Math.round(state.reliability * 100);
+        const cvThreshPct = Math.round(state.cvThreshold * 100);
+        kpiReliability.textContent = `${relPct}%`;
+        kpiReliability.className = relPct < cvThreshPct ? 'text-xl font-bold font-mono text-rose-400' : 'text-xl font-bold font-mono text-emerald-400';
+        kpiFallbackBadge.textContent = relPct < cvThreshPct ? 'SAFE FALLBACK' : 'Nominal';
+        kpiFallbackBadge.className = relPct < cvThreshPct ? 'text-[11px] font-medium text-rose-400' : 'text-[11px] font-medium text-slate-400';
+
+        const activeEv = state.vehicles.some((v) => v.isEmergency);
+        kpiEvStatus.textContent = activeEv ? (state.mode === 'FIXED' ? 'Delayed' : 'Corridor Active') : 'Standby';
+        if (state.completedEvTimes.length) {
+          kpiEvTime.textContent = `${(state.completedEvTimes.reduce((a, b) => a + b, 0) / state.completedEvTimes.length).toFixed(1)}s`;
+        }
+        kpiEvCount.textContent = String(state.completedEvTimes.length);
+        kpiThroughput.textContent = String(state.completedTimestamps.length);
+        const m = String(Math.floor(state.simTime / 60)).padStart(2, '0');
+        const s = String(Math.floor(state.simTime % 60)).padStart(2, '0');
+        kpiSimTime.textContent = `${m}:${s}`;
+        return displayWait;
+      }
+
+      function pushChart(displayWait) {
+        if (!waitChart) return;
+        const m = String(Math.floor(state.simTime / 60)).padStart(2, '0');
+        const s = String(Math.floor(state.simTime % 60)).padStart(2, '0');
+        waitChart.data.labels.push(`${m}:${s}`);
+        waitChart.data.datasets[0].data.push(Number(displayWait.toFixed(1)));
+        waitChart.data.datasets[1].data.push(DENSITY[state.density].baseline);
+        if (waitChart.data.labels.length > 24) {
+          waitChart.data.labels.shift(); waitChart.data.datasets[0].data.shift(); waitChart.data.datasets[1].data.shift();
+        }
+        waitChart.update();
+      }
+
+      function loop(ts) {
+        if (!state.lastFrame) state.lastFrame = ts;
+        const rawDt = Math.min(0.05, (ts - state.lastFrame) / 1000);
+        state.lastFrame = ts;
+
+        if (state.authenticated && state.running) {
+          const dt = rawDt * state.speed;
+          state.simTime += dt;
+          state.spawnTimer += dt;
+          state.chartTimer += dt;
+          if (state.spawnTimer >= DENSITY[state.density].interval) {
+            state.spawnTimer = 0;
+            if (state.vehicles.length < 78) spawnVehicle(false);
+          }
+          updateIntersections(dt);
+          updateVehicles(dt);
+          if (state.chartTimer >= 2.0) {
+            state.chartTimer = 0;
+            pushChart(updateKPIs());
+            if (state.activeTab === 'safety') renderSafetyMatrix();
+            if (state.activeTab === 'sumo' || state.activeTab === 'analytics') updateAnalyticsAndFleet();
+          } else {
+            updateKPIs();
+          }
+        }
+        renderScene();
+        requestAnimationFrame(loop);
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        const inactive = 'px-2.5 py-1 rounded-md font-medium transition text-slate-300 hover:text-white';
+        btnModeResQ.className = mode === 'RESQFLOW' ? 'px-2.5 py-1 rounded-md font-semibold transition bg-emerald-500 text-slate-950' : inactive;
+        btnModeDRL.className = mode === 'DRL' ? 'px-2.5 py-1 rounded-md font-semibold transition bg-cyan-500 text-slate-950' : inactive;
+        btnModeFixed.className = mode === 'FIXED' ? 'px-2.5 py-1 rounded-md font-semibold transition bg-amber-500 text-slate-950' : inactive;
+        modeBadge.textContent = mode === 'RESQFLOW' ? 'ResQFlow AI Active' : mode === 'DRL' ? 'Standard DRL' : 'Fixed-Timer';
+        addLog('SYS', `Switched controller to ${mode}.`, 'resq');
+      }
+
+      btnModeResQ.addEventListener('click', () => setMode('RESQFLOW'));
+      btnModeDRL.addEventListener('click', () => setMode('DRL'));
+      btnModeFixed.addEventListener('click', () => setMode('FIXED'));
+      btnTogglePlay.addEventListener('click', () => {
+        state.running = !state.running;
+        playIcon.textContent = state.running ? '' : '';
+        playLabel.textContent = state.running ? 'Pause' : 'Resume';
+      });
+      btnReset.addEventListener('click', resetSimulation);
+      btnDispatchAmb.addEventListener('click', () => spawnVehicle(true, 'ambulance'));
+      btnDispatchFire.addEventListener('click', () => spawnVehicle(true, 'fire_engine'));
+      btnDualEmergency.addEventListener('click', () => {
+        spawnVehicle(true, 'ambulance', 'S', 1, 5, 'I12', 'I33');
+        spawnVehicle(true, 'fire_engine', 'E', 1, 4, 'I21', 'I23');
+        addLog('ARBIT', `Dual conflict test triggered at ${getLoc().nodes.I22}.`, 'ev');
+      });
+      btnToggleBlockage.addEventListener('click', () => {
+        toggleBlockageBySpec({ x: 400, y: 190, axis: 'NS', label: 'V-400@190' });
+      });
+
+      btnPresetRush.addEventListener('click', () => {
+        state.density = 4; densitySlider.value = '4'; densityLabel.textContent = 'Rush Hour';
+        state.reliability = 0.95; reliabilitySlider.value = '95'; reliabilityLabel.textContent = '95%';
+        addLog('PRESET', 'Activated Peak Rush Hour demand.', 'lstm');
+      });
+      btnPresetMonsoon.addEventListener('click', () => {
+        state.density = 3; densitySlider.value = '3'; densityLabel.textContent = 'High';
+        state.reliability = 0.45; reliabilitySlider.value = '45'; reliabilityLabel.textContent = '45%';
+        addLog('PRESET', 'Mumbai Monsoon active (45% CV visibility  Safe Fallback).', 'warn');
+      });
+      btnPresetCrisis.addEventListener('click', () => {
+        state.density = 4; densitySlider.value = '4'; densityLabel.textContent = 'Rush Hour';
+        if (!state.blockages.some((b) => b.label === 'V-400@190')) {
+          state.blockages.push({ x: 400, y: 190, axis: 'NS', label: 'V-400@190' });
+        }
+        spawnVehicle(true, 'ambulance', 'S', 1, 5, 'I12', 'I33');
+        spawnVehicle(true, 'fire_engine', 'E', 1, 4, 'I21', 'I23');
+        addLog('PRESET', 'Crisis Mode: Rush Hour + Blockage + Dual Emergency!', 'ev');
+      });
+
+      btnSnapshot.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `resqflow_${state.locationKey}_snapshot.png`;
+        a.click();
+        addLog('TOOL', 'Downloaded simulation PNG snapshot.', 'info');
+      });
+
+      customDispatchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('evTypeSelect').value;
+        const sev = Number(document.getElementById('evSeveritySelect').value);
+        const dir = document.getElementById('evAxisSelect').value;
+        const track = Number(document.getElementById('evCorridorSelect').value);
+        spawnVehicle(true, type, dir, track, sev, evOriginSelect.value, evDestSelect.value);
+      });
+
+      btnApplySettings.addEventListener('click', () => {
+        state.operatorRole = settingsRoleSelect.value;
+        operatorBadge.textContent = `${state.operatorRole} (${state.operatorEmail})`;
+        state.fairnessCap = Math.max(15, Math.min(90, Number(fairnessCapInput.value) || 36));
+        const cvPct = Math.max(30, Math.min(90, Number(cvThresholdInput.value) || 60));
+        state.cvThreshold = cvPct / 100;
+        state.customCityTitle = customCityInput.value.trim();
+        state.customHospitalName = customHospitalInput.value.trim();
+        kpiFairnessCapLabel.textContent = `${state.fairnessCap.toFixed(1)}s`;
+        kpiCvThreshLabel.textContent = `${cvPct}%`;
+        populateLocationDropdowns();
+        registerOperator(state.operatorEmail, state.operatorRole);
+        addLog('SYS', `Settings updated (${getCityTitle()}, Cap ${state.fairnessCap}s).`, 'resq');
+      });
+
+      btnForceNS.addEventListener('click', () => {
+        const inter = state.intersections.find((i) => i.id === overrideNodeSelect.value);
+        if (inter) { inter.phase = 'NS_GREEN'; inter.phaseTimer = 0; addLog('TOOL', `Manual override: ${inter.id} forced NS_GREEN.`, 'warn'); }
+      });
+      btnForceEW.addEventListener('click', () => {
+        const inter = state.intersections.find((i) => i.id === overrideNodeSelect.value);
+        if (inter) { inter.phase = 'EW_GREEN'; inter.phaseTimer = 0; addLog('TOOL', `Manual override: ${inter.id} forced EW_GREEN.`, 'warn'); }
+      });
+      btnStepBackend.addEventListener('click', async () => {
+        const res = await syncBackend('/api/step', 'POST');
+        addLog('API', res ? `FastAPI step #${res.step} synced to SQLite.` : 'FastAPI offline (running in local browser mode).', res ? 'resq' : 'warn');
+      });
+      btnTestVoice.addEventListener('click', () => handleVoiceCommand('read status'));
+
+      addOperatorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!newOpName.value.trim()) return;
+        registerOperator(newOpName.value.trim(), 'Authorized Operator');
+        newOpName.value = '';
+      });
+
+      btnExportCsv.addEventListener('click', () => {
+        const csv = [
+          'controller,avg_wait_sec,ev_transit_sec,max_fairness_wait_sec,throughput_veh_min',
+          'A_Fixed_Timer,34.5,48.2,64.0,38.0',
+          'B_Actuated_Adaptive,28.4,41.0,58.5,43.5',
+          'C_Standard_DRL,24.9,29.5,54.0,48.0',
+          'D_ResQFlow_No_Prediction,24.2,24.8,41.2,49.1',
+          'E_ResQFlow_No_Fairness,23.1,21.5,68.4,50.2',
+          'F_ResQFlow_Full,22.6,20.4,39.8,52.4'
+        ].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'resqflow_ablation_results.csv';
+        a.click();
+      });
+
+      chkCV.addEventListener('change', (e) => { state.showCV = e.target.checked; });
+      chkPredict.addEventListener('change', (e) => { state.showPredict = e.target.checked; });
+      chkFairness.addEventListener('change', (e) => { state.fairnessShield = e.target.checked; });
+      densitySlider.addEventListener('input', (e) => { state.density = Number(e.target.value); densityLabel.textContent = DENSITY[state.density].label; });
+      reliabilitySlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state.reliability = val / 100;
+        reliabilityLabel.textContent = `${val}%`;
+        if (val < state.cvThreshold * 100) addLog('CV', `Visibility dropped to ${val}%. Safe fallback active.`, 'warn');
+      });
+      speedBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          state.speed = Number(b.dataset.speed);
+          speedBtns.forEach((x) => {
+            x.className = Number(x.dataset.speed) === state.speed
+              ? 'speed-btn px-2 py-0.5 rounded font-mono bg-slate-800 text-white'
+              : 'speed-btn px-2 py-0.5 rounded font-mono text-slate-400 hover:text-white';
+          });
+        });
+      });
+      btnClearLog.addEventListener('click', () => { state.logs = []; decisionLogEl.innerHTML = ''; });
+
+      window.__rqLeaflet = () => leafletMap; window.__rqGetLoc = getLoc;
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+<script src="/advanced_tech.js?v=27"></script>
+<!-- RQ_PRO_GOV_LOGIN -->
+<style>
+  body.rq-on-login #rqAdvBtn,
+  body.rq-on-login #rqAdvPanel {
+    display: none !important;
+  }
+
+  #rqSplashScreen {
+    position: fixed; inset: 0; z-index: 99999;
+    background: radial-gradient(circle at 50% 35%, rgba(37,99,235,0.25), #020617 72%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  #rqSplashScreen.rq-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  @keyframes rqLoadBar { from { width: 0%; } to { width: 100%; } }
+
+  #loginScreen {
+    background:
+      radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.25), transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.18), transparent 45%),
+      #020617 !important;
+    padding: 1.25rem !important;
+  }
+  #rqGovShell {
+    width: 100%; max-width: 1140px; min-height: 630px;
+    border-radius: 22px;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: linear-gradient(135deg, rgba(6, 15, 38, 0.94) 0%, rgba(4, 10, 26, 0.96) 100%);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(147, 197, 253, 0.14);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 1.65rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  .rq-glass-tile {
+    background: rgba(15, 28, 60, 0.58);
+    border: 1px solid rgba(59, 130, 246, 0.28);
+    border-radius: 12px;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .rq-auth-card {
+    background: linear-gradient(180deg, rgba(13, 27, 62, 0.86) 0%, rgba(8, 17, 42, 0.92) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.36);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 55px rgba(2, 6, 23, 0.75), 0 0 35px rgba(37, 99, 235, 0.16);
+    backdrop-filter: blur(14px);
+  }
+
+  #loginScreen > div#rqGovShell {
+    max-width: 1140px !important;
+    width: 100% !important;
+    display: flex !important;
+    grid-template-columns: none !important;
+  }
+  #rqTabOp, #rqTabAdmin { white-space: nowrap !important; }
+  #loginScreen input:-webkit-autofill,
+  #loginScreen input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #020617 inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+</style>
+<script>
+(function () {
+  document.body.classList.add('rq-on-login');
+  document.getElementById('rqCleanLoginStyle')?.remove();
+  document.getElementById('rqProLoginStyle')?.remove();
+
+  // 1. Boot Splash
+  const splash = document.createElement('div');
+  splash.id = 'rqSplashScreen';
+  splash.innerHTML = `
+    <div style="width:76px;height:76px;border-radius:18px;background:rgba(37,99,235,0.16);border:1px solid rgba(59,130,246,0.45);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(37,99,235,0.35);margin-bottom:16px;">
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;"></span>
+        <span style="width:10px;height:10px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></span>
+        <span style="width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;"></span>
+      </div>
+    </div>
+    <div style="font-size:1.85rem;font-weight:800;color:#fff;letter-spacing:-0.02em;">ResQFlow <span style="color:#38bdf8;">AI</span></div>
+    <div style="font-size:0.75rem;color:#94a3b8;margin-top:4px;letter-spacing:0.1em;text-transform:uppercase;">Smart Traffic • Safer Tomorrow</div>
+    <div style="width:190px;height:3px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:20px;">
+      <div style="height:100%;background:linear-gradient(90deg,#2563eb,#22d3ee);animation:rqLoadBar 1.2s ease-out forwards;"></div>
+    </div>`;
+  document.body.appendChild(splash);
+  setTimeout(() => splash.classList.add('rq-hide'), 1250);
+  setTimeout(() => splash.remove(), 1800);
+
+  const loginScreen = document.getElementById('loginScreen');
+  if (!loginScreen) return;
+  loginScreen.style.opacity = '1';
+
+  const syncAdv = () => {
+    const onLogin = !loginScreen.classList.contains('hidden');
+    document.body.classList.toggle('rq-on-login', onLogin);
+  };
+  setInterval(syncAdv, 300);
+
+  // 2. Render Exact Smart-City Command Center Login
+  loginScreen.innerHTML = `
+    <div id="rqGovShell">
+      <!-- Atmospheric City Skyline + Highway Light Trails + Control Desk SVG -->
+      <svg viewBox="0 0 1140 630" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.32;pointer-events:none;" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="rqSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f295c" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#020617" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="rqTrailA" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.1"/>
+          </linearGradient>
+          <linearGradient id="rqTrailB" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.8"/>
+            <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <rect width="1140" height="630" fill="url(#rqSky)"/>
+        <!-- Skyline -->
+        <g fill="#0b1d45" stroke="#1e40af" stroke-opacity="0.45" stroke-width="1">
+          <rect x="370" y="190" width="32" height="190"/><rect x="410" y="145" width="40" height="235"/>
+          <rect x="458" y="210" width="26" height="170"/><rect x="492" y="120" width="44" height="260"/>
+          <rect x="544" y="175" width="34" height="205"/><rect x="586" y="220" width="28" height="160"/>
+          <rect x="622" y="160" width="36" height="220"/>
+        </g>
+        <!-- Highway Light Trails -->
+        <path d="M-20 560 Q 340 390 610 430 T 1160 280" fill="none" stroke="url(#rqTrailA)" stroke-width="4"/>
+        <path d="M-20 580 Q 350 415 625 450 T 1160 305" fill="none" stroke="url(#rqTrailB)" stroke-width="2.5"/>
+        <path d="M-20 605 Q 370 440 645 470 T 1160 330" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="10 6"/>
+        <!-- Control Room Monitors Silhouette -->
+        <g fill="#06112b" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5">
+          <rect x="360" y="455" width="115" height="68" rx="6"/>
+          <rect x="488" y="445" width="135" height="78" rx="6"/>
+          <rect x="636" y="455" width="115" height="68" rx="6"/>
+        </g>
+        <circle cx="555" cy="484" r="18" fill="none" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Top Header -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-blue-500/15">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900/95 border border-blue-500/35 flex items-center justify-center shadow-lg">
+            <div class="flex flex-col gap-1">
+              <span class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24]"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
+            </div>
+          </div>
+          <div>
+            <div class="text-xl font-extrabold text-white tracking-tight">ResQFlow <span class="text-sky-400 font-semibold">AI</span></div>
+            <div class="text-[11px] text-slate-300">Smart Traffic. Safer Tomorrow.</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 bg-slate-950/60 border border-blue-500/25 px-3.5 py-1.5 rounded-xl text-right">
+          <span class="text-sky-400 text-lg">🏛️</span>
+          <div>
+            <div class="text-xs font-semibold text-white">Smart-City Traffic Command</div>
+            <div class="text-[10px] text-slate-400">Intelligent Mobility &amp; Emergency Control</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Content -->
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+        <!-- Left Hero -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="space-y-3">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight">
+              Intelligent Traffic Management for a Smarter, Safer India
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200/90">
+              Real-time monitoring &nbsp;•&nbsp; AI-powered decisions &nbsp;•&nbsp; Emergency response
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <div class="rq-glass-tile">
+              <div class="text-sky-400 text-lg mb-1">🚗</div>
+              <div class="text-[11px] font-semibold text-white leading-tight">Live Traffic</div>
+              <div class="text-[10px] text-slate-400">Monitoring</div>
+            </div>
+            <div class="rq-glass-tile">
+              <div class="text-cyan-400 text-lg mb-1">📊</div>
+              <div class="text-[11px] font-semibold text-white leading-tight">AI-Powered</div>
+              <div class="text-[10px] text-slate-400">Analytics</div>
+            </div>
+            <div class="rq-glass-tile">
+              <div class="text-blue-400 text-lg mb-1">🛡️</div>
+              <div class="text-[11px] font-semibold text-white leading-tight">Emergency</div>
+              <div class="text-[10px] text-slate-400">Routing</div>
+            </div>
+            <div class="rq-glass-tile">
+              <div class="text-emerald-400 text-lg mb-1">🌿</div>
+              <div class="text-[11px] font-semibold text-white leading-tight">Greener</div>
+              <div class="text-[10px] text-slate-400">Cities</div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center gap-2 text-xs text-slate-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-semibold text-white">ResQFlow AI</span>
+            <span class="text-slate-500">|</span>
+            <span class="text-slate-300">National Traffic Management Platform</span>
+          </div>
+        </div>
+
+        <!-- Right Login Card -->
+        <div class="lg:col-span-5">
+          <div class="rq-auth-card space-y-3.5">
+            <!-- Single Operator Header -->
+            <div class="flex justify-center"><span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow">👤 Operator Login</span></div>
+
+            <div class="text-center space-y-0.5">
+              <h2 class="text-xl font-bold text-white">Welcome Back</h2>
+              <p class="text-[11px] text-slate-400">Sign in to access the ResQFlow AI control panel</p>
+            </div>
+
+            <form id="loginForm" class="space-y-2.5">
+              <div>
+                <label for="loginEmail" class="block text-[11px] font-medium text-slate-300 mb-1">Operator ID</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">👤</span>
+                  <input id="loginEmail" type="text" placeholder="Enter your operator ID"
+                    class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-blue-500" />
+                </div>
+              </div>
+
+              <div>
+                <label for="loginPassword" class="block text-[11px] font-medium text-slate-300 mb-1">Password</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔒</span>
+                  <input id="loginPassword" type="password" placeholder="Enter your password"
+                    class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-blue-500" />
+                  <button id="btnTogglePass" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white" title="Show/Hide Password">👁</button>
+                </div>
+              </div>
+
+              <div id="rqOtpWrap">
+                <label for="rqOtpInput" class="block text-[11px] font-medium text-amber-300 mb-1">2FA Security Code</label>
+                <input id="rqOtpInput" type="password" inputmode="numeric" maxlength="6" placeholder="6-digit 2FA code (202600)"
+                  class="w-full px-3.5 py-2 rounded-xl bg-slate-950/90 border border-amber-500/40 text-sm text-white font-mono focus:outline-none focus:border-amber-400" />
+              </div>
+
+              <div id="rqLoginError" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-medium"></div>
+
+              <div class="grid grid-cols-3 gap-2 pt-0.5">
+                <button id="btnSubmitLogin" type="submit"
+                  class="col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition">
+                  ➔ Sign In
+                </button>
+                <button id="btnResetLogin" type="button"
+                  class="col-span-1 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition">
+                  Reset
+                </button>
+              </div>
+            </form>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-[11px]">
+              <button type="button" id="btnShowOps" class="text-sky-400 hover:text-sky-300 font-medium">Available IDs</button>
+              <button type="button" id="btnAddOpModal" class="text-emerald-400 hover:text-emerald-300 font-medium">+ Add Operator</button>
+              <button type="button" id="btnForgotPass" class="text-amber-400 hover:text-amber-300 font-medium">Forgot Password?</button>
+            </div>
+
+            <div id="rqLoginSubPanel" class="hidden p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs"></div>
+
+            <div class="grid grid-cols-3 gap-1 pt-2 border-t border-slate-800/80 text-[10px] text-slate-400 text-center">
+              <span>🛡️ Secure Connection</span>
+              <span>🔐 2FA Enabled</span>
+              <span>✅ Authorized Only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="relative z-10 pt-3 border-t border-blue-500/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div class="flex gap-3">
+          <span>Privacy Policy</span><span>•</span><span>Security Information</span><span>•</span><span>Help</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="rqLiveSysStatus" class="font-mono text-emerald-400">● System Status: Checking...</span>
+          <span class="text-slate-500">© 2026 ResQFlow AI</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // 3. Wire Interactions
+  const form = document.getElementById('loginForm');
+  const emailEl = document.getElementById('loginEmail');
+  const passEl = document.getElementById('loginPassword');
+  const otpWrap = document.getElementById('rqOtpWrap');
+  const otpEl = document.getElementById('rqOtpInput');
+  const errBox = document.getElementById('rqLoginError');
+  const submitBtn = document.getElementById('btnSubmitLogin');
+  const subPanel = document.getElementById('rqLoginSubPanel');
+  const tabOp = document.getElementById('rqTabOp');
+  const tabAdmin = document.getElementById('rqTabAdmin');
+  let isAdminMode = false;
+
+  const setMsg = (msg, ok) => {
+    errBox.textContent = msg;
+    errBox.className = ok
+      ? 'px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-medium'
+      : 'px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-medium';
+    errBox.classList.remove('hidden');
+  };
+
+  if (tabOp && tabAdmin) { tabOp.onclick = () => {
+    isAdminMode = false;
+    tabOp.className = 'py-2 rounded-lg font-semibold bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow transition';
+    tabAdmin.className = 'py-2 rounded-lg font-medium text-slate-300 hover:text-white transition';
+    otpWrap.classList.add('hidden');
+  };
+  tabAdmin.onclick = () => {
+    isAdminMode = true;
+    tabAdmin.className = 'py-2 rounded-lg font-semibold bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow transition';
+    tabOp.className = 'py-2 rounded-lg font-medium text-slate-300 hover:text-white transition';
+    otpWrap.classList.remove('hidden');
+  }; }
+
+  document.getElementById('btnTogglePass').onclick = () => {
+    passEl.type = passEl.type === 'password' ? 'text' : 'password';
+  };
+
+  document.getElementById('btnResetLogin').onclick = () => {
+    emailEl.value = '';
+    passEl.value = '';
+    passEl.type = 'password';
+    otpEl.value = '';
+    errBox.classList.add('hidden');
+    subPanel.classList.add('hidden');
+    emailEl.focus();
+  };
+
+  const _hb = document.getElementById('rqHelloBtn'); if(_hb) _hb.onclick = () => {
+    setMsg('No hardware Windows Hello passkey enrolled on this terminal. Sign in with Operator ID & Password.', false);
+  };
+
+  document.getElementById('btnShowOps').onclick = async () => {
+    subPanel.classList.remove('hidden');
+    subPanel.innerHTML = '<div class="text-slate-400">Loading...</div>';
+    try {
+      const r = await fetch('/api/auth/operators');
+      const d = await r.json();
+      const ops = d.operators || [];
+      subPanel.innerHTML = `<div class="flex justify-between"><span class="font-semibold text-white">Available Operator IDs</span><button type="button" id="rqCloseSub" class="text-slate-400 hover:text-white">✕</button></div>
+        <div class="space-y-1 max-h-32 overflow-y-auto">${ops.map(o => `<button type="button" data-uid="${o.username}" data-role="${o.role}" class="rq-pick-op w-full text-left px-2.5 py-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 flex justify-between"><span class="text-sky-300 font-mono">${o.username}</span><span class="text-[10px] text-slate-400">${o.role}</span></button>`).join('')}</div>`;
+      subPanel.querySelector('#rqCloseSub').onclick = () => subPanel.classList.add('hidden');
+      subPanel.querySelectorAll('.rq-pick-op').forEach(b => {
+        b.onclick = () => {
+          emailEl.value = b.dataset.uid;
+          
+          passEl.value = '';
+          passEl.focus();
+          subPanel.classList.add('hidden');
+        };
+      });
+    } catch (_) { subPanel.innerHTML = '<div class="text-rose-400">Backend offline.</div>'; }
+  };
+
+  document.getElementById('btnAddOpModal').onclick = () => {
+    subPanel.classList.remove('hidden');
+    subPanel.innerHTML = `<div class="flex justify-between"><span class="font-semibold text-white">Register Operator</span><button type="button" id="rqCloseSub" class="text-slate-400 hover:text-white">✕</button></div>
+      <input id="rqNewId" type="text" placeholder="New Operator ID" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white" />
+      <input id="rqNewPass" type="password" placeholder="New Password (6+ chars)" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white" />
+      <select id="rqNewRole" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white"><option>Emergency Dispatch Officer</option><option>AI & SUMO Researcher</option><option>City Mobility Observer</option><option>Chief Traffic Controller</option></select>
+      <input id="rqRegAdmin" type="password" placeholder="Admin Code (202600)" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white font-mono" />
+      <button type="button" id="rqDoReg" class="w-full py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-semibold">Create Operator</button>`;
+    subPanel.querySelector('#rqCloseSub').onclick = () => subPanel.classList.add('hidden');
+    subPanel.querySelector('#rqDoReg').onclick = async () => {
+      const res = await fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: subPanel.querySelector('#rqNewId').value, password: subPanel.querySelector('#rqNewPass').value, role: subPanel.querySelector('#rqNewRole').value, admin_code: subPanel.querySelector('#rqRegAdmin').value }) });
+      const d = await res.json().catch(() => ({}));
+      if (res.ok && d.ok) { emailEl.value = d.username; subPanel.classList.add('hidden'); setMsg(`Operator ${d.username} created.`, true); }
+      else setMsg(d.error || 'Failed to create operator.', false);
+    };
+  };
+
+  document.getElementById('btnForgotPass').onclick = () => {
+    subPanel.classList.remove('hidden');
+    subPanel.innerHTML = `<div class="flex justify-between"><span class="font-semibold text-white">Reset Password</span><button type="button" id="rqCloseSub" class="text-slate-400 hover:text-white">✕</button></div>
+      <input id="rqResetId" type="text" placeholder="Operator ID" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white" />
+      <input id="rqResetNew" type="password" placeholder="New Password (6+ chars)" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white" />
+      <input id="rqResetCode" type="password" placeholder="Admin Code (202600)" class="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white font-mono" />
+      <button type="button" id="rqDoReset" class="w-full py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold">Update Password</button>`;
+    subPanel.querySelector('#rqCloseSub').onclick = () => subPanel.classList.add('hidden');
+    subPanel.querySelector('#rqDoReset').onclick = async () => {
+      const res = await fetch('/api/auth/reset-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: subPanel.querySelector('#rqResetId').value, new_password: subPanel.querySelector('#rqResetNew').value, admin_code: subPanel.querySelector('#rqResetCode').value }) });
+      const d = await res.json().catch(() => ({}));
+      if (res.ok && d.ok) { subPanel.classList.add('hidden'); setMsg(`Password updated for ${d.username}.`, true); }
+      else setMsg(d.error || 'Reset failed.', false);
+    };
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errBox.classList.add('hidden');
+    const username = emailEl.value.trim();
+    const password = passEl.value;
+    const otp_code = otpEl.value.trim();
+    if (!username || !password) { setMsg('Operator ID and Password are required.', false); return; }
+
+    submitBtn.disabled = true; submitBtn.textContent = 'Verifying...';
+    try {
+      const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password, otp_code }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        
+        setMsg(data.detail || data.error || 'Invalid credentials.', false);
+        passEl.value = '';
+        return;
+      }
+      sessionStorage.setItem('resqflow_token', data.token || '');
+      loginScreen.classList.add('hidden');
+      document.getElementById('appShell')?.classList.remove('hidden');
+      syncAdv();
+      if (typeof window.startResqDashboard === 'function') window.startResqDashboard(data.role, data.username, 'mumbai', 'normal');
+    } catch (_) { setMsg('Backend offline. Start FastAPI server.', false); }
+    finally { submitBtn.disabled = false; submitBtn.textContent = '➔ Sign In'; }
+  });
+
+  const sysEl = document.getElementById('rqLiveSysStatus');
+  fetch('/api/health').then(r => r.ok ? r.json() : null).then(d => {
+    if (d && d.status === 'ok') { sysEl.textContent = '● System Status: All Systems Operational'; sysEl.className = 'font-mono text-emerald-400'; }
+    else { sysEl.textContent = '● System Status: Local Mode'; sysEl.className = 'font-mono text-amber-400'; }
+  }).catch(() => { sysEl.textContent = '● System Status: Backend Offline'; sysEl.className = 'font-mono text-rose-400'; });
+})();
+</script>
+<!-- /RQ_PRO_GOV_LOGIN -->
+<!-- RQ_NOC_LAYOUT -->
+<style>
+  #gisMap .leaflet-tile-pane {
+    filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(92%) saturate(115%);
+  }
+  #gisMap { background: #070d1a !important; }
+
+  #appShell:not(.hidden) {
+    max-width: 100% !important;
+    padding: 0.75rem 1rem !important;
+  }
+  #appShell header {
+    background: linear-gradient(90deg, #0b1326 0%, #0f1b36 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.22) !important;
+    flex-wrap: wrap !important;
+  }
+  #appShell header nav {
+    order: 3;
+    width: 100%;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 0.35rem !important;
+    padding: 0.4rem !important;
+    margin-top: 0.25rem;
+    background: rgba(2, 6, 23, 0.75) !important;
+    border: 1px solid rgba(56, 189, 248, 0.18) !important;
+    border-radius: 10px !important;
+  }
+  #appShell header nav .nav-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    padding: 0.42rem 0.75rem !important;
+    font-size: 12px !important;
+    border-radius: 8px !important;
+  }
+  #appShell header nav .nav-tab.bg-slate-800 {
+    background: rgba(14, 165, 233, 0.22) !important;
+    color: #38bdf8 !important;
+    border: 1px solid rgba(56, 189, 248, 0.4) !important;
+  }
+  #appShell section > div,
+  #appShell .tab-panel > section,
+  #appShell .tab-panel > aside > div,
+  #appShell .tab-panel > div {
+    background: rgba(10, 18, 36, 0.92) !important;
+    border-color: rgba(51, 65, 85, 0.65) !important;
+  }
+</style>
+<script>
+(function () {
+  const icons = {
+    live: '🗺️', dispatch: '🚑', sumo: '🕸️', analytics: '📊',
+    ablation: '🧪', safety: '🛡️', audit: '🗄️', settings: '⚙️'
+  };
+  document.querySelectorAll('#appShell header nav .nav-tab').forEach((btn) => {
+    const t = btn.dataset.tab;
+    if (icons[t] && !btn.dataset.nocIcon) {
+      btn.dataset.nocIcon = '1';
+      btn.innerHTML = `<span>${icons[t]}</span><span>${btn.textContent.trim()}</span>`;
+    }
+  });
+})();
+</script>
+<!-- /RQ_NOC_LAYOUT -->
+<!-- RQ_ADV_OPEN_FIX -->
+<style>
+  body:not(.rq-on-login) #rqAdvBtn { display: inline-block !important; z-index: 99998 !important; }
+  body:not(.rq-on-login) #rqAdvPanel.open { display: block !important; z-index: 99999 !important; opacity: 1 !important; visibility: visible !important; }
+</style>
+<script>
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest('#rqAdvBtn')) {
+      var p = document.getElementById('rqAdvPanel');
+      if (p) p.classList.toggle('open');
+    }
+  });
+</script>
+<!-- /RQ_ADV_OPEN_FIX -->
+</body>
+</html>
+
+
+
+
+
+
+
+

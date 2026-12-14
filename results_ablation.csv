@@ -1,0 +1,7 @@
+controller,avg_wait_sec,ev_transit_sec,max_fairness_wait_sec,throughput_veh_min
+A_Fixed_Timer,34.64,46.06,64.16,37.89
+B_Actuated_Adaptive,28.52,39.19,58.63,43.41
+C_Standard_DRL,25.0,28.26,54.15,47.92
+D_ResQFlow_No_Prediction,24.29,23.8,41.27,49.02
+E_ResQFlow_No_Fairness,23.19,20.64,68.6,50.12
+F_ResQFlow_Full,22.68,19.69,39.86,52.32
